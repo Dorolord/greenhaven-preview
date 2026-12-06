@@ -1206,7 +1206,8 @@ body:not(.gh-debug-visible) #mill-dialog.gh-player-timer .gh-flour-heading > .gh
 #mill-dialog #gh-mill-repair-button:active:not(:disabled) .gh-mr-repair{transform:translateY(1px) scale(.98,.94);filter:brightness(.78)}
 #mill-dialog #gh-mill-repair-button:active:not(:disabled) .gh-mr-cost{transform:translateY(1px) scale(.98,.94)}
 #mill-dialog #gh-mill-repair-button:disabled{filter:grayscale(1);cursor:not-allowed;opacity:.86}
-#mill-dialog #gh-mill-repair-button .gh-mr-cost{position:absolute;left:81%;right:5%;top:0;bottom:0;display:grid;place-items:center;white-space:nowrap;color:#fff3dd;font:900 var(--gh-mr-cost-size,18px)/1 system-ui,sans-serif;font-size:min(var(--gh-mr-cost-size,18px),5.5cqw);text-shadow:0 1px 2px #2c200a,1px 0 #2c200a,-1px 0 #2c200a;font-variant-numeric:tabular-nums;pointer-events:none;transition:transform 90ms ease}
+#mill-dialog #gh-mill-repair-button .gh-mr-cost{position:absolute;left:71.55%;right:18.1%;top:29%;bottom:28%;display:grid;place-items:center;color:#fff5e5;font:900 min(5.3cqw,var(--gh-mr-cost-size,18px))/1 system-ui,sans-serif;-webkit-text-stroke:0.85cqw #48240a;paint-order:stroke fill;text-shadow:0 0.45cqw 0 #48240a;white-space:nowrap;pointer-events:none;transition:transform 90ms ease;background-image:url("assets/gh-cowshed-repair-v442.avif");background-repeat:no-repeat;background-size:20500% 232.56%;background-position:71.3235% 51%}
+#mill-dialog #gh-mill-repair-price[data-gh-cost="25"]{display:none!important}
 #mill-dialog #gh-mill-repair-close:active .gh-mr-close{transform:scale(.92);filter:brightness(.72)}
 #mill-dialog #gh-mill-repair-button:focus-visible,#mill-dialog #gh-mill-repair-close:focus-visible{outline:2px solid #f9d456;outline-offset:2px;border-radius:12px!important}
 #gh-mill-repair-feedback{position:absolute;left:10%;right:10%;top:93.9%;margin:0;color:#84321a;font:700 clamp(8px,3cqw,11px)/1.1 system-ui,sans-serif;white-space:nowrap}
@@ -1226,7 +1227,7 @@ body.gh-debug-visible #mill-dialog.gh-mill-needs-repair .mill-dialog-box{margin-
 }
 #gh-mill-repair-pane .gh-mr-title{background-image:url("assets/gh-mill-ui-v421.avif");background-repeat:no-repeat;background-size:136.44067796610167% 394.69026548672565%;background-position:0% 0%;}
 #gh-mill-repair-pane .gh-mr-status{background-image:url("assets/gh-mill-ui-v421.avif");background-repeat:no-repeat;background-size:107.87269681742045% 446%;background-position:0% 33.52601156069364%;}
-#gh-mill-repair-pane .gh-mr-repair{background-image:url("assets/gh-mill-ui-v421.avif");background-repeat:no-repeat;background-size:100% 412.962962962963%;background-position:0% 64.79289940828401%;}
+#gh-mill-repair-pane .gh-mr-repair{background-image:url("assets/gh-cowshed-repair-v442.avif");background-repeat:no-repeat;background-size:100% 100%;background-position:center;}
 #gh-mill-repair-pane .gh-mr-mill{
  background:url("assets/asset_012_5c41e414c7e04c35.webp") center/contain no-repeat;
 }
@@ -1518,7 +1519,7 @@ body.gh-debug-visible #gh-milk-dialog.gh-cowshed-can-buy .gh-milk-box{margin-bot
  <div class="gh-mr-intro"><span class="gh-mr-art gh-mr-mill" aria-hidden="true"></span><p class="gh-mr-description"><span>Переробляє<br>пшеницю на<br>борошно.</span></p></div>
  <div class="gh-mr-recipe" aria-label="Рецепт борошна"><div class="gh-mr-card"><span class="gh-mr-art gh-mr-wheat" role="img" aria-label="Пшениця"></span><span class="gh-mr-number" id="gh-mill-repair-wheat">10</span></div><span class="gh-mr-art gh-mr-arrow" aria-hidden="true"></span><div class="gh-mr-card"><span class="gh-mr-art gh-mr-flour" role="img" aria-label="Борошно"></span><span class="gh-mr-number">1</span></div></div>
  <div class="gh-mr-art gh-mr-xp" role="img" aria-label="Досвід після ремонту" id="gh-mill-repair-reward"><span class="gh-mr-xp-value" id="gh-mill-repair-xp">+50</span></div>
- <button type="button" id="gh-mill-repair-button" aria-label="Відремонтувати за 25 діамантів"><span class="gh-mr-art gh-mr-repair" aria-hidden="true"></span><span class="gh-mr-cost" id="gh-mill-repair-price" aria-hidden="true">25</span></button>
+ <button type="button" id="gh-mill-repair-button" aria-label="Відремонтувати за 25 діамантів"><span class="gh-mr-art gh-mr-repair" aria-hidden="true"></span><span class="gh-mr-cost" id="gh-mill-repair-price" data-gh-cost="25" aria-hidden="true">25</span></button>
  <p id="gh-mill-repair-feedback" role="status" aria-live="polite"></p>
  <div id="gh-mill-repair-settings">
   <label>Пшениця на запуск <input id="gh-mill-repair-wheat-input" type="number" min="1" max="1000000000" step="1" value="10"></label>
@@ -1663,7 +1664,7 @@ function ghMillRefreshRepair(){
  const w=String(ghMillWheatCost),x='+'+ghMillRepairXP,p=String(ghMillRepairCost);
  wheat.textContent=w;wheat.style.setProperty('--gh-mr-number-size',Math.max(7,Math.min(19,57/w.length))+'px');
  xp.textContent=x;xp.style.setProperty('--gh-mr-xp-size',Math.max(10,Math.min(25,99/x.length))+'px');
- price.textContent=p;price.style.setProperty('--gh-mr-cost-size',Math.max(7,Math.min(18,40/p.length))+'px');
+ price.textContent=p;price.dataset.ghCost=p;price.style.setProperty('--gh-mr-cost-size',Math.max(7,Math.min(18,40/p.length))+'px');
  document.getElementById('gh-mill-repair-reward').setAttribute('aria-label','Досвід після ремонту: '+x+' XP');
  const button=document.getElementById('gh-mill-repair-button');
  const balance=window.GreenHavenEconomy?.getState()?.diamonds??0;
