@@ -1387,6 +1387,56 @@ body.gh-debug-visible #gh-milk-dialog.gh-cowshed-can-buy .gh-milk-box{margin-bot
 #gh-cow-buy-settings input{width:76px;padding:3px;border:1px solid #a87b42;border-radius:5px;font:600 16px system-ui}
 @media(prefers-reduced-motion:reduce){#gh-cow-buy-pane *{transition:none!important}}
 </style>
+<style id="gh-coop-repair-v444">
+#gh-coop-dialog.gh-coop-needs-repair{overflow-y:auto;align-items:safe center;padding:12px!important;background:rgba(6,24,13,.54)}
+#gh-coop-dialog.gh-coop-needs-repair .gh-coop-box{position:relative!important;display:block!important;box-sizing:border-box!important;width:min(91vw,350px)!important;width:min(91vw,350px,calc(82dvh - 20px))!important;aspect-ratio:320/380!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;isolation:isolate}
+#gh-coop-dialog.gh-coop-needs-repair .gh-coop-box::before,#gh-coop-dialog.gh-coop-needs-repair .gh-coop-box::after{content:none!important;display:none!important}
+#gh-coop-dialog.gh-coop-needs-repair :is(#gh-coop-title,#gh-coop-close,#gh-coop-desc,#gh-coop-action,#gh-coop-position,.gh-coop-note,#gh-coop-eggs-panel){display:none!important}
+#gh-coop-repair-pane[hidden]{display:none!important}
+#gh-coop-repair-pane{position:absolute;inset:0;container-type:inline-size;color:#51290e;font:800 14px/1.2 system-ui,sans-serif}
+#gh-coop-repair-pane .gh-cpr-frame{position:absolute;inset:0;background:url("assets/gh-mill-frame-v421.avif") center/100% 100% no-repeat;pointer-events:none}
+#gh-coop-repair-pane .gh-cpr-title{position:absolute;left:24%;top:4.5%;width:57%;height:11%;display:grid;place-items:center;box-sizing:border-box;border:2px solid #963e0c;border-radius:999px;background:repeating-linear-gradient(174deg,transparent 0 9px,#b94a111c 10px 11px,transparent 12px 19px),linear-gradient(#ffb53a 0%,#f58a12 30%,#de6608 75%,#b34705 100%);box-shadow:inset 0 2px 0 #fff1a1,inset 0 -3px 0 #a34308,0 2px 2px #5427068c;color:#fff4d7;font:950 6.05cqw/1 system-ui,sans-serif;letter-spacing:-.035em;text-shadow:-1px -1px 0 #6b2909,1px -1px 0 #6b2909,-1px 1px 0 #6b2909,1px 1px 0 #6b2909,0 2px 0 #6b2909;white-space:nowrap;padding:0 4%}
+#gh-coop-repair-pane .gh-cpr-title::before,#gh-coop-repair-pane .gh-cpr-title::after{content:"";position:absolute;top:50%;width:3.7%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#ffdc79,#d77a13 55%,#83390b);box-shadow:0 0 0 1px #98410c}
+#gh-coop-repair-pane .gh-cpr-title::before{left:3%}#gh-coop-repair-pane .gh-cpr-title::after{right:3%}
+#gh-coop-repair-pane .gh-cpr-status{position:absolute;left:12%;top:19%;width:76%;aspect-ratio:597/100;background-image:url("assets/gh-mill-ui-v421.avif");background-repeat:no-repeat;background-size:107.87269681742045% 446%;background-position:0% 33.52601156069364%;}
+#gh-coop-repair-pane .gh-cpr-barn{position:absolute;left:7%;top:31%;width:47%;height:39%;object-fit:contain;pointer-events:none}
+
+#gh-coop-repair-pane .gh-cpr-description{position:absolute;left:54.5%;top:35%;width:37%;height:31%;box-sizing:border-box;border:1.2px solid #c99c59;border-radius:4cqw;background:linear-gradient(145deg,#fff0cc,#f9d899);box-shadow:inset 0 1px 1px #fff9e8,0 1.5px 0 #b78443;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3cqw;text-align:center;padding:2%;font:850 3.85cqw/1.23 system-ui,sans-serif}
+#gh-coop-repair-pane .gh-cpr-cow-icon{width:45%;height:auto;aspect-ratio:160/144;object-fit:contain;flex:none;pointer-events:none}
+#gh-coop-repair-pane .gh-cpr-xp{position:absolute;left:30%;top:70%;width:40%;aspect-ratio:4/1;box-sizing:border-box;border:1.2px solid #d5a25b;border-radius:999px;background:linear-gradient(#ffeac0,#f8d18d);box-shadow:inset 0 1px 0 #fff8e7,0 1.5px 0 #b98442;transform:scale(.95);transform-origin:center}
+#gh-coop-repair-pane .gh-cpr-xp-star{position:absolute;left:13%;top:50%;width:26%;aspect-ratio:131/116;transform:translateY(-50%);background-image:url("assets/gh-mill-ui-v421.avif");background-repeat:no-repeat;background-size:491.6030534351145% 384.48275862068965%;background-position:0% 100%;}
+#gh-coop-repair-xp{position:absolute;left:45%;right:7%;inset-block:0;display:grid;place-items:center;font:900 min(6.3cqw,var(--gh-cpr-xp-size,23px))/1 system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+#gh-coop-repair-pane button{position:absolute;display:block;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gh-coop-repair-close{left:84.5%;top:4%;width:12%;aspect-ratio:1;z-index:5}
+#gh-coop-repair-button{left:12%;top:81%;width:78%;aspect-ratio:644/108;z-index:4;transform:scale(.927675);transform-origin:center}
+#gh-coop-repair-pane .gh-cpr-close-art,#gh-coop-repair-pane .gh-cpr-repair-art{position:absolute;inset:0;transition:transform 90ms ease,filter 90ms ease}
+#gh-coop-repair-pane .gh-cpr-close-art{background:url("assets/gh349_close.webp") center/contain no-repeat}
+#gh-coop-repair-button{--gh-cpr-new-art:url("assets/gh-cowshed-repair-v442.avif")}
+#gh-coop-repair-pane .gh-cpr-repair-art{background-image:url("assets/gh-cowshed-repair-v442.avif")!important;background-repeat:no-repeat;background-size:100% 100%;background-position:center;}
+#gh-coop-repair-price{position:absolute;left:71.55%;right:18.1%;top:29%;bottom:28%;display:grid;place-items:center;color:#fff5e5;font:900 min(5.3cqw,var(--gh-cpr-price-size,18px))/1 system-ui,sans-serif;-webkit-text-stroke:0.85cqw #48240a;paint-order:stroke fill;text-shadow:0 0.45cqw 0 #48240a;white-space:nowrap;pointer-events:none;transition:transform 90ms ease;background-image:var(--gh-cpr-new-art);background-repeat:no-repeat;background-size:20500% 232.56%;background-position:71.3235% 51%}
+#gh-coop-repair-price[data-gh-cost="25"]{display:none!important}
+#gh-coop-repair-close:active .gh-cpr-close-art{transform:scale(.92);filter:brightness(.72)}
+#gh-coop-repair-button:active:not(:disabled) .gh-cpr-repair-art{transform:translateY(1px) scale(.98,.94);filter:brightness(.78)}
+#gh-coop-repair-button:active:not(:disabled) #gh-coop-repair-price{transform:translateY(1px) scale(.98,.94)}
+#gh-coop-repair-button:disabled{filter:grayscale(1);opacity:.86;cursor:not-allowed}
+#gh-coop-repair-pane button:focus-visible{outline:2px solid #f9d456;outline-offset:2px;border-radius:12px}
+#gh-coop-repair-settings{display:none;position:absolute;top:100%;left:8%;width:84%;box-sizing:border-box;padding:8px;border:1px solid #a87b42;border-radius:10px;background:#ffe8bb;color:#65401c;font-size:11px;text-align:left}
+body.gh-debug-visible #gh-coop-repair-settings{display:grid;gap:4px}
+body.gh-debug-visible #gh-coop-dialog.gh-coop-needs-repair .gh-coop-box{margin-bottom:86px}
+#gh-coop-repair-settings label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#gh-coop-repair-settings input{width:76px;padding:3px;border:1px solid #a87b42;border-radius:5px;font:600 16px system-ui}
+@media(prefers-reduced-motion:reduce){#gh-coop-repair-pane *{transition:none!important}}
+
+
+#gh-coop-repair-pane .gh-cpr-title{font-size:6.8cqw;letter-spacing:-.045em;background:linear-gradient(180deg,#ffe08a 0%,#ffb626 10%,#ff9908 37%,#f48103 70%,#d85903 95%);-webkit-text-stroke:.7cqw #69300d;paint-order:stroke fill;text-shadow:0 .5cqw 0 #69300d;box-shadow:inset 0 2px 0 #fff4b4,inset 0 -4px 0 #b84b06,0 2px 2px #5427068c}
+#gh-coop-repair-pane .gh-cpr-barn{transform:scaleX(-1)}
+#gh-coop-repair-pane .gh-cpr-cow-icon{width:48%;aspect-ratio:120/112;overflow:visible;filter:drop-shadow(0 1px 0 #713407)}
+#gh-coop-repair-pane .gh-cpr-description{font-size:3.85cqw}
+#gh-coop-repair-pane .gh-cpr-repair-art{background-image:url("assets/gh-cowshed-repair-v442.avif")!important}
+#gh-coop-repair-pane{z-index:3}
+#gh-coop-dialog.gh-coop-empty:not(.gh-coop-needs-repair) :is(#gh-coop-title,#gh-coop-desc,#gh-coop-action,#gh-coop-position){position:relative;z-index:3}
+#gh-coop-dialog.gh-coop-empty:not(.gh-coop-needs-repair) #gh-coop-action{color:#fff6dc;background:linear-gradient(#8dc92c,#4c8f0b);border:1px solid #49780b}
+</style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
@@ -1607,6 +1657,17 @@ body.gh-debug-visible #gh-milk-dialog.gh-cowshed-can-buy .gh-milk-box{margin-bot
   <section class="gh-coop-box" role="dialog" aria-modal="true" aria-labelledby="gh-coop-title">
     <button id="gh-coop-close" type="button" aria-label="Закрити">✕</button>
     <h3 id="gh-coop-title">Курятник</h3>
+<div id="gh-coop-repair-pane" hidden>
+ <span class="gh-cpr-frame" aria-hidden="true"></span>
+ <div class="gh-cpr-title" id="gh-coop-repair-title">Курятник</div>
+ <button type="button" id="gh-coop-repair-close" aria-label="Закрити"><span class="gh-cpr-close-art" aria-hidden="true"></span></button>
+ <span class="gh-cpr-status" role="img" aria-label="Потребує ремонту"></span>
+ <img class="gh-cpr-barn" src="assets/asset_044_c8097a4d6d6037ab.webp" alt="Поламаний курятник" draggable="false">
+ <div class="gh-cpr-description"><span>Після ремонту дає можливість купити курку.</span><svg class="gh-cpr-cow-icon" viewBox="0 0 120 112" aria-hidden="true"><defs><linearGradient id="gh-cpr-hen-outline" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#f4a34b"/><stop offset=".44" stop-color="#b55b16"/><stop offset="1" stop-color="#77320b"/></linearGradient><linearGradient id="gh-cpr-hen-cream" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#fff5da"/><stop offset="1" stop-color="#ffd99d"/></linearGradient></defs><path d="M28 53C22 43 11 43 9 52Q6 59 13 67C5 76 15 85 26 87C33 101 52 105 69 102C87 99 96 89 96 73L95 65L107 58Q112 53 104 48L96 45Q96 36 87 31C91 23 84 14 77 18C73 8 62 11 60 20C52 13 44 21 49 31C44 37 45 43 48 49C42 57 35 58 28 53Z" fill="url(#gh-cpr-hen-outline)" stroke="#74320b" stroke-width="5" stroke-linejoin="round"/><path d="M28 53C22 43 11 43 9 52Q6 59 13 67C5 76 15 85 26 87C33 101 52 105 69 102C87 99 96 89 96 73L95 65L107 58Q112 53 104 48L96 45Q96 36 87 31C91 23 84 14 77 18C73 8 62 11 60 20C52 13 44 21 49 31C44 37 45 43 48 49C42 57 35 58 28 53Z" fill="url(#gh-cpr-hen-cream)" stroke="url(#gh-cpr-hen-outline)" stroke-width="7" stroke-linejoin="round" transform="translate(60 56) scale(.89) translate(-60 -56)"/><path d="M18 54Q21 49 27 55M56 28Q53 21 58 21M66 19Q69 14 73 20" fill="none" stroke="#fff8df" stroke-width="3" stroke-linecap="round"/><circle cx="83" cy="46" r="3.4" fill="#75300f"/></svg></div>
+ <div class="gh-cpr-xp"><span class="gh-cpr-xp-star" aria-hidden="true"></span><span id="gh-coop-repair-xp">+50</span></div>
+ <button type="button" id="gh-coop-repair-button" aria-label="Відремонтувати за 25 діамантів"><span class="gh-cpr-repair-art" aria-hidden="true"></span><span id="gh-coop-repair-price" data-gh-cost="25" aria-hidden="true">25</span></button>
+ <div id="gh-coop-repair-settings"><label>Досвід за ремонт <input id="gh-coop-repair-xp-input" type="number" min="0" max="100000" step="1" value="50"></label><label>Ціна в діамантах <input id="gh-coop-repair-price-input" type="number" min="1" max="100000" step="1" value="25"></label></div>
+</div>
     <p id="gh-coop-desc">Поламаний курятник. Курей поки немає.</p>
     <button id="gh-coop-action" type="button">Відремонтувати (тест)</button>
     <section class="gh-coop-eggs-panel" id="gh-coop-eggs-panel" hidden aria-label="Виробництво яєць"><div class="gh-timer-art347"><div class="gh-coop-eggs-heading"><span class="gh-coop-eggs-icon" aria-hidden="true"></span><div><strong id="gh-coop-eggs-amount-label">Яйця</strong><span id="gh-coop-eggs-state" role="status">Виробництво</span></div></div><div class="gh-coop-eggs-meter" id="gh-coop-eggs-meter" role="progressbar" aria-label="Готовність яєць" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gh-coop-eggs-progress"></span><div id="gh-coop-eggs-countdown" class="gh-coop-eggs-countdown" aria-live="off"></div></div></div>
@@ -3106,7 +3167,41 @@ document.getElementById('gh-coop-position').addEventListener('click',()=>{
  ghCoopCloseDialog();ghSetOrangeHenEditMode(true);
 });
 
+
+/* v444: independent paid coop repair, using the same visual and economy rules as the barn. */
+const GH_COOP_REPAIR_SETTINGS_KEY='gh-coop-repair-settings-v444';
+let ghCoopRepairCost=25,ghCoopRepairXP=50;
+try{const cfg=JSON.parse(localStorage.getItem(GH_COOP_REPAIR_SETTINGS_KEY)||'{}');if(Number.isSafeInteger(cfg.cost)&&cfg.cost>=1&&cfg.cost<=100000)ghCoopRepairCost=cfg.cost;if(Number.isSafeInteger(cfg.xp)&&cfg.xp>=0&&cfg.xp<=100000)ghCoopRepairXP=cfg.xp;}catch(e){}
+function ghCoopRefreshRepair(){
+ const cover=document.getElementById('gh-coop-dialog'),pane=document.getElementById('gh-coop-repair-pane'),broken=!ghCoopRepaired;
+ cover.classList.toggle('gh-coop-needs-repair',broken);cover.classList.toggle('gh-coop-empty',!broken&&ghCoopHenCount===0);pane.hidden=!broken;
+ cover.querySelector('.gh-coop-box').setAttribute('aria-labelledby',broken?'gh-coop-repair-title':'gh-coop-title');
+ if(!broken)return;
+ const xp=document.getElementById('gh-coop-repair-xp'),price=document.getElementById('gh-coop-repair-price'),btn=document.getElementById('gh-coop-repair-button');
+ const x='+'+ghCoopRepairXP,p=String(ghCoopRepairCost);
+ xp.textContent=x;xp.style.setProperty('--gh-cpr-xp-size',Math.max(8,Math.min(23,99/x.length))+'px');
+ price.textContent=p;price.dataset.ghCost=p;price.style.setProperty('--gh-cpr-price-size',Math.max(7,Math.min(18,40/p.length))+'px');
+ btn.disabled=(window.GreenHavenEconomy?.getState()?.diamonds??0)<ghCoopRepairCost;
+ btn.setAttribute('aria-label','Відремонтувати за '+p+' діамантів');
+ for(const [id,n] of [['gh-coop-repair-xp-input',ghCoopRepairXP],['gh-coop-repair-price-input',ghCoopRepairCost]]){const el=document.getElementById(id);if(document.activeElement!==el)el.value=String(n);}
+}
+function ghCoopSetRepairSettings(cost,xp){
+ if(!Number.isSafeInteger(cost)||cost<1||cost>100000||!Number.isSafeInteger(xp)||xp<0||xp>100000)return false;
+ ghCoopRepairCost=cost;ghCoopRepairXP=xp;try{localStorage.setItem(GH_COOP_REPAIR_SETTINGS_KEY,JSON.stringify({cost,xp}));}catch(e){}ghCoopRefreshRepair();return true;
+}
+document.getElementById('gh-coop-repair-xp-input').addEventListener('change',e=>{if(!document.body.classList.contains('gh-debug-visible')||e.target.value.trim()===''||!ghCoopSetRepairSettings(ghCoopRepairCost,Number(e.target.value)))e.target.value=String(ghCoopRepairXP);});
+document.getElementById('gh-coop-repair-price-input').addEventListener('change',e=>{if(!document.body.classList.contains('gh-debug-visible')||!ghCoopSetRepairSettings(Number(e.target.value),ghCoopRepairXP))e.target.value=String(ghCoopRepairCost);});
+document.getElementById('gh-coop-repair-close').addEventListener('click',e=>{e.stopPropagation();if(e.detail>0)e.currentTarget.blur();ghCoopCloseDialog();});
+function ghCoopPayRepair(){
+ if(ghCoopRepaired)return false;
+ if(!window.GreenHavenEconomy?.repairCoop(ghCoopRepairCost,ghCoopRepairXP)){ghCoopRefreshRepair();return false;}
+ ghCoopRepaired=true;ghCoopHenCount=0;ghOrangeHenEditMode=false;
+ ghSaveCoopState();ghSaveCoopHenState();ghCoopEggsSync();ghCoopCloseDialog();render();ghCoopRefreshRepair();return true;
+}
+document.getElementById('gh-coop-repair-button').addEventListener('click',ghCoopPayRepair);
+
 function ghCoopUpdateDialog(){
+ ghCoopRefreshRepair();
  let desc,action;
  if(!ghCoopRepaired){
   desc='Поламаний курятник. Спочатку його потрібно відремонтувати.';
@@ -3130,6 +3225,7 @@ function ghCoopUpdateDialog(){
 }
 /* v317: Reuse the existing coop dialog for production and collection. */
 function ghCoopUpdateEggProduction(){
+ if(!ghCoopRepaired&&!document.getElementById('gh-coop-dialog').hidden)ghCoopRefreshRepair();
  const panel=document.getElementById('gh-coop-eggs-panel');
  if(!panel)return;
  ghCoopEggsSync();
@@ -3196,7 +3292,7 @@ document.getElementById('gh-coop-dialog').addEventListener('click',e=>{
  if(e.target===e.currentTarget)ghCoopCloseDialog();
 });
 document.getElementById('gh-coop-action').addEventListener('click',()=>{
- if(!ghCoopRepaired){ghCoopRepaired=true;ghCoopHenCount=0;ghOrangeHenEditMode=true;}
+ if(!ghCoopRepaired){ghCoopPayRepair();return;}
  else if(ghCoopHenCount===0){ghCoopHenCount=1;}
  else if(ghCoopHenCount===1){ghCoopHenCount=2;}
  else if(ghCoopHenCount===2){ghCoopHenCount=3;}
@@ -3811,6 +3907,7 @@ render();
    debitGold(amount){return Number.isSafeInteger(amount)&&amount>0&&amount<=100000&&change({gold:-amount});},
    repairMill(cost,xp){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&Number.isSafeInteger(xp)&&xp>=0&&xp<=100000&&change({diamonds:-cost,xp:xp});},
    repairCowshed(cost,xp){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&Number.isSafeInteger(xp)&&xp>=0&&xp<=100000&&change({diamonds:-cost,xp:xp});},
+   repairCoop(cost,xp){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&Number.isSafeInteger(xp)&&xp>=0&&xp<=100000&&change({diamonds:-cost,xp:xp});},
    buyCow(cost){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&change({diamonds:-cost});},
    getMessage:()=>message,
    // Test-only gold settlement for selling inventory crops.
