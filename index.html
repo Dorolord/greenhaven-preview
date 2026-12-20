@@ -1456,6 +1456,72 @@ body.gh-debug-visible #gh-coop-dialog.gh-coop-needs-repair .gh-coop-box{margin-b
 .gh-building-title-v445>.gh-building-title-label{position:relative;transform:translateY(-2%);pointer-events:none}
 #gh-coop-repair-title>.gh-building-title-label{font-size:5.8cqw}
 </style>
+<style id="gh-coop-buy-v448">
+#gh-coop-dialog.gh-coop-can-buy{overflow-y:auto;align-items:safe center;padding:12px!important;background:rgba(6,24,13,.54)}
+#gh-coop-dialog.gh-coop-can-buy .gh-coop-box{position:relative!important;display:block!important;box-sizing:border-box!important;width:min(91vw,350px)!important;width:min(91vw,350px,calc(82dvh - 20px))!important;aspect-ratio:320/380!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;overflow:visible!important;isolation:isolate}
+#gh-coop-dialog.gh-coop-can-buy .gh-coop-box::before,#gh-coop-dialog.gh-coop-can-buy .gh-coop-box::after{content:none!important;display:none!important}
+#gh-coop-dialog.gh-coop-can-buy :is(#gh-coop-title,#gh-coop-close,#gh-coop-desc,#gh-coop-action,#gh-coop-position,.gh-coop-note,#gh-coop-eggs-panel){display:none!important}
+#gh-coop-buy-pane{position:absolute;inset:0;container-type:inline-size;color:#51290e;font:800 14px/1.2 system-ui,sans-serif}
+#gh-coop-buy-pane .gh-cr-frame{position:absolute;inset:0;background:url("assets/gh-mill-frame-v421.avif") center/100% 100% no-repeat;pointer-events:none}
+#gh-coop-buy-pane .gh-cr-title{position:absolute;left:24%;top:4.5%;width:57%;height:11%;display:grid;place-items:center;box-sizing:border-box;border:2px solid #963e0c;border-radius:999px;background:repeating-linear-gradient(174deg,transparent 0 9px,#b94a111c 10px 11px,transparent 12px 19px),linear-gradient(#ffb53a 0%,#f58a12 30%,#de6608 75%,#b34705 100%);box-shadow:inset 0 2px 0 #fff1a1,inset 0 -3px 0 #a34308,0 2px 2px #5427068c;color:#fff4d7;font:950 6.05cqw/1 system-ui,sans-serif;letter-spacing:-.035em;text-shadow:-1px -1px 0 #6b2909,1px -1px 0 #6b2909,-1px 1px 0 #6b2909,1px 1px 0 #6b2909,0 2px 0 #6b2909;white-space:nowrap;padding:0 4%}
+#gh-coop-buy-pane .gh-cr-title::before,#gh-coop-buy-pane .gh-cr-title::after{content:"";position:absolute;top:50%;width:3.7%;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 35% 30%,#ffdc79,#d77a13 55%,#83390b);box-shadow:0 0 0 1px #98410c}
+#gh-coop-buy-pane .gh-cr-title::before{left:3%}#gh-coop-buy-pane .gh-cr-title::after{right:3%}
+#gh-coop-buy-close{left:84.5%;top:4%;width:12%;aspect-ratio:1;z-index:5}
+#gh-coop-buy-pane .gh-cr-close-art{background:url("assets/gh349_close.webp") center/contain no-repeat}
+#gh-coop-buy-close:active .gh-cr-close-art{transform:scale(.92);filter:brightness(.72)}
+
+#gh-coop-buy-pane .gh-cr-title.gh-cr-title-loaded{padding:0;border:0;background:none;box-shadow:none}
+#gh-coop-buy-pane .gh-cr-title.gh-cr-title-loaded::before,#gh-coop-buy-pane .gh-cr-title.gh-cr-title-loaded::after{content:none}
+#gh-coop-buy-pane .gh-cr-title img{display:none;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#gh-coop-buy-pane .gh-cr-title.gh-cr-title-loaded img{display:block}
+#gh-coop-buy-pane .gh-cr-title-fallback{font-size:8cqw}
+#gh-coop-buy-pane .gh-cr-title [hidden]{display:none!important}
+
+#gh-coop-buy-pane[hidden]{display:none!important}
+#gh-coop-buy-pane .gh-cr-close-art{position:absolute;inset:0;background:url("assets/gh349_close.webp") center/contain no-repeat;transition:transform 90ms,filter 90ms}
+#gh-coop-buy-pane button{position:absolute;display:block;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;touch-action:manipulation;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#gh-coop-buy-pane .gh-buy-banner{position:absolute;left:12%;top:19%;width:76%;height:9.7%;display:grid;place-items:center;isolation:isolate}
+#gh-coop-buy-pane .gh-buy-ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+#gh-coop-buy-pane .gh-buy-banner-text{color:#fff5df;font:950 5.6cqw/1 system-ui,sans-serif;letter-spacing:-.045em;text-shadow:0 2px #7b100d,1px 0 #92160c,-1px 0 #92160c,0 -1px #92160c;margin-left:17%;white-space:nowrap}
+#gh-coop-buy-pane .gh-buy-cow-head{position:absolute;left:7%;top:-10%;width:21%;height:120%;overflow:visible;filter:drop-shadow(0 1px 0 #5b2f11);object-fit:contain;pointer-events:none}
+#gh-coop-buy-pane .gh-buy-cow{position:absolute;left:8%;top:30%;width:42%;height:39%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 2px 1px #62370f25)}
+#gh-coop-buy-pane .gh-buy-grass{position:absolute;left:8%;top:60%;width:43%;height:8%;overflow:visible;pointer-events:none}
+#gh-coop-buy-pane .gh-buy-reward{position:absolute;left:50.7%;top:32%;width:40%;height:36%;box-sizing:border-box;border:1.2px solid #c99c59;border-radius:4cqw;background:linear-gradient(145deg,#fff0cc,#f9d899);box-shadow:inset 0 1px 1px #fff9e8,0 1.5px 0 #b78443;padding:3% 1.6%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
+#gh-coop-buy-pane .gh-buy-reward-heading{text-align:center;font:900 4.45cqw/1.15 system-ui,sans-serif;letter-spacing:-.035em}
+#gh-coop-buy-pane .gh-buy-reward-flow{width:100%;display:grid;grid-template-columns:29% 14% 57%;align-items:center;min-width:0}
+#gh-coop-buy-pane .gh-buy-milk{display:block;width:100%;aspect-ratio:1;background:url("assets/gh-produce-v363.avif") 0% 0%/200% 200% no-repeat;filter:drop-shadow(0 1px 1px #9e541c38)}
+#gh-coop-buy-pane .gh-buy-arrow{display:block;width:100%;height:auto;overflow:visible}
+#gh-coop-buy-pane .gh-buy-reward-items{display:grid;gap:1.35cqw;min-width:0}
+#gh-coop-buy-pane .gh-buy-reward-pill{display:flex;align-items:center;gap:.8cqw;border:1px solid #d7a65f;border-radius:999px;background:linear-gradient(#fff1ce,#f9d89e);box-shadow:inset 0 1px 0 #fff8e9,0 1px 0 #be8945;padding:.7cqw .55cqw;min-width:0;font:900 3.08cqw/1 system-ui,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+#gh-coop-buy-pane .gh-buy-gold,#gh-coop-buy-pane .gh-buy-xp{display:block;flex:none;width:35%;aspect-ratio:1;background-position:center;background-size:contain;background-repeat:no-repeat}
+#gh-coop-buy-pane .gh-buy-gold{background-image:url("assets/gh-warehouse-gold-wheat-v308.webp")}
+#gh-coop-buy-pane .gh-buy-xp{aspect-ratio:131/116;background-image:url("assets/gh-mill-ui-v421.avif");background-size:491.6030534351145% 384.48275862068965%;background-position:0% 100%}
+#gh-coop-buy-button{left:12%;top:79%;width:76%;height:10.7%;z-index:4;transform-origin:center}
+#gh-coop-buy-pane .gh-buy-button-face{position:absolute;inset:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:2cqw;padding:0 4%;border:2px solid #2a5d07;border-radius:999px;background:linear-gradient(#b0ed36 0%,#77c819 13%,#5aa800 55%,#3e8e00 90%,#286800 100%);box-shadow:inset 0 2px 0 #d9ff8e,inset 0 -4px 0 #236a03,0 2px 0 #194607,0 3px 3px #78481060;transition:transform 90ms,filter 90ms}
+#gh-coop-buy-pane .gh-buy-button-copy{color:#fff6d9;font:950 6.1cqw/1 system-ui,sans-serif;letter-spacing:-.045em;text-shadow:0 2px #234c08,1px 0 #234c08,-1px 0 #234c08,0 -1px #234c08;white-space:nowrap}
+#gh-coop-buy-pane .gh-buy-diamond{width:15%;aspect-ratio:1;flex:none;overflow:visible;filter:drop-shadow(0 1px 0 #0b497b)}
+#gh-coop-buy-button:active:not(:disabled) .gh-buy-button-face{transform:translateY(1px) scale(.98,.94);filter:brightness(.8)}
+#gh-coop-buy-button:disabled{filter:grayscale(1);opacity:.86;cursor:not-allowed}
+#gh-coop-buy-pane button:focus-visible{outline:2px solid #f9d456;outline-offset:2px;border-radius:12px}
+#gh-coop-buy-settings{display:none;position:absolute;top:100%;left:8%;width:84%;box-sizing:border-box;padding:8px;border:1px solid #a87b42;border-radius:10px;background:#ffe8bb;color:#65401c;font-size:11px}
+body.gh-debug-visible #gh-coop-buy-settings{display:block}
+body.gh-debug-visible #gh-coop-dialog.gh-coop-can-buy .gh-coop-box{margin-bottom:58px}
+#gh-coop-buy-settings label{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#gh-coop-buy-settings input{width:76px;padding:3px;border:1px solid #a87b42;border-radius:5px;font:600 16px system-ui}
+@media(prefers-reduced-motion:reduce){#gh-coop-buy-pane *{transition:none!important}}
+
+
+#gh-coop-buy-pane{z-index:3}
+#gh-coop-buy-pane .gh-building-title-v445{position:absolute;left:25%;top:4.5%;width:50%;height:auto;aspect-ratio:270/65;display:grid;place-items:center;box-sizing:border-box;padding:0;border:0;border-radius:0;background:none;box-shadow:none;isolation:isolate;color:#fff4df;font:900 5.8cqw/1 "Arial Rounded MT Bold",system-ui,sans-serif;letter-spacing:-.04em;-webkit-text-stroke:.85cqw #542708;paint-order:stroke fill;text-shadow:0 .43cqw 0 #542708;white-space:nowrap}
+#gh-coop-buy-pane .gh-building-title-v445::before,#gh-coop-buy-pane .gh-building-title-v445::after{content:none}
+#gh-coop-buy-pane .gh-buy-cow{top:30%;left:8%;width:42%;height:37%}
+#gh-coop-buy-pane .gh-buy-reward{top:31%;height:35%}
+#gh-coop-buy-pane .gh-buy-milk{background-position:100% 0%}
+#gh-coop-buy-pane .gh-buy-count{position:absolute;left:24%;top:69%;width:52%;height:8.1%;box-sizing:border-box;border:1.2px solid #c99c59;border-radius:999px;background:linear-gradient(145deg,#fff0cc,#f9d899);box-shadow:inset 0 1px 1px #fff9e8,0 1.5px 0 #b78443;display:grid;place-items:center;color:#51290e;font:900 5cqw/1 system-ui,sans-serif;white-space:nowrap}
+#gh-coop-buy-pane button.gh-buy-milk{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:1;background:url("assets/gh-produce-v363.avif") 100% 0%/200% 200% no-repeat!important;cursor:pointer}
+#gh-coop-buy-pane button.gh-buy-milk:disabled{cursor:default}
+#gh-coop-dialog.gh-coop-can-buy .gh-coop-box{margin-top:0}
+</style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
@@ -1687,6 +1753,19 @@ body.gh-debug-visible #gh-coop-dialog.gh-coop-needs-repair .gh-coop-box{margin-b
  <button type="button" id="gh-coop-repair-button" aria-label="Відремонтувати за 25 діамантів"><span class="gh-cpr-repair-art" aria-hidden="true"></span><span id="gh-coop-repair-price" data-gh-cost="25" aria-hidden="true">25</span></button>
  <div id="gh-coop-repair-settings"><label>Досвід за ремонт <input id="gh-coop-repair-xp-input" type="number" min="0" max="100000" step="1" value="50"></label><label>Ціна в діамантах <input id="gh-coop-repair-price-input" type="number" min="1" max="100000" step="1" value="25"></label></div>
 </div>
+<div id="gh-coop-buy-pane" hidden>
+ <span class="gh-cr-frame" aria-hidden="true"></span>
+ <div class="gh-cr-title gh-building-title-v445" id="gh-coop-buy-title"><svg class="gh-building-title-wood" viewBox="0 0 472 113" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gh448-coop-buy-x" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="372" y2="0"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".075" stop-color="white"/><stop offset=".925" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><linearGradient id="gh448-coop-buy-y" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="113"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset=".10" stop-color="white" stop-opacity="0"/><stop offset=".15" stop-color="white"/><stop offset=".84" stop-color="white"/><stop offset=".91" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><linearGradient id="gh448-coop-buy-blend" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="372" y2="0"><stop offset="0" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="white"/></linearGradient><mask id="gh448-coop-buy-mx" maskUnits="userSpaceOnUse" x="0" y="0" width="472" height="113"><rect x="100" width="272" height="113" fill="url(#gh448-coop-buy-x)"/></mask><mask id="gh448-coop-buy-my" maskUnits="userSpaceOnUse" x="0" y="0" width="472" height="113"><rect x="100" width="272" height="113" fill="url(#gh448-coop-buy-y)"/></mask><mask id="gh448-coop-buy-mb" maskUnits="userSpaceOnUse" x="0" y="0" width="472" height="113"><rect x="100" width="272" height="113" fill="url(#gh448-coop-buy-blend)"/></mask></defs><svg width="472" height="113" viewBox="0 0 472 113" overflow="hidden"><image href="assets/gh-mill-ui-v421.avif" width="644" height="446"/></svg><g mask="url(#gh448-coop-buy-mx)"><g mask="url(#gh448-coop-buy-my)"><svg x="100" y="0" width="272" height="113" viewBox="87 0 25 113" preserveAspectRatio="none" overflow="hidden"><image href="assets/gh-mill-ui-v421.avif" width="644" height="446"/></svg><g mask="url(#gh448-coop-buy-mb)"><svg x="100" y="0" width="272" height="113" viewBox="360 0 25 113" preserveAspectRatio="none" overflow="hidden"><image href="assets/gh-mill-ui-v421.avif" width="644" height="446"/></svg></g></g></g></svg><span class="gh-building-title-label">Курятник</span></div>
+ <button type="button" id="gh-coop-buy-close" aria-label="Закрити"><span class="gh-cr-close-art" aria-hidden="true"></span></button>
+ <div class="gh-buy-banner"><svg class="gh-buy-ribbon" viewBox="0 0 600 96" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="gh448-buy-red" x1="0%" y1="0%" x2="0%" y2="100%"><stop stop-color="#ff8273"/><stop offset=".12" stop-color="#f44c39"/><stop offset=".7" stop-color="#d72316"/><stop offset="1" stop-color="#a9140e"/></linearGradient></defs><path d="M62 18H8Q3 19 8 26L25 49 8 74Q4 80 11 82H70M538 18H592Q597 19 592 26L575 49 592 74Q596 80 589 82H530" fill="#d9231a" stroke="#a4160c" stroke-width="5" stroke-linejoin="round"/><rect x="43" y="7" width="514" height="77" rx="13" fill="url(#gh448-buy-red)" stroke="#a91b0f" stroke-width="4"/><path d="M59 15H541" stroke="#ffb1a0" stroke-width="3" stroke-linecap="round"/><path d="M57 79H543" stroke="#931108" stroke-width="4" stroke-linecap="round"/></svg><img class="gh-buy-cow-head" src="data:image/webp;base64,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" alt="" aria-hidden="true" draggable="false"><span class="gh-buy-banner-text">Купити курку</span></div>
+ 
+ <img class="gh-buy-cow" src="assets/gh-hen-buy-v448.avif" alt="Курочка GreenHaven" draggable="false">
+ <div class="gh-buy-reward"><div class="gh-buy-reward-heading">За яйця<br>отримуєш:</div><div class="gh-buy-reward-flow"><button type="button" class="gh-buy-milk" id="gh-coop-buy-eggs" aria-label="Переглянути виробництво яєць" title="Виробництво яєць" disabled></button><svg class="gh-buy-arrow" viewBox="0 0 48 52" aria-hidden="true"><path d="M5 15h20V7q0-4 4-1l15 16q3 4 0 7L29 45q-4 3-4-1v-8H5q-3 0-3-3V18q0-3 3-3z" fill="#ffb416" stroke="#c67508" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 18h20" stroke="#ffed99" stroke-width="2" stroke-linecap="round"/></svg><div class="gh-buy-reward-items"><span class="gh-buy-reward-pill"><span class="gh-buy-gold" aria-hidden="true"></span>Золото</span><span class="gh-buy-reward-pill"><span class="gh-buy-xp" aria-hidden="true"></span>Досвід</span></div></div></div>
+ <div class="gh-buy-count" aria-live="polite"><span>Курей: <span id="gh-coop-buy-count">0/3</span></span></div>
+ <button type="button" id="gh-coop-buy-button" aria-label="Купити курку за 25 діамантів"><span class="gh-buy-button-face"><span class="gh-buy-button-copy">Купити за <span id="gh-coop-buy-price">25</span></span><svg class="gh-buy-diamond" viewBox="790 96 246 208" aria-hidden="true"><defs><clipPath id="gh448-buy-hud-diamond-mask" clipPathUnits="userSpaceOnUse"><path d="M800 161 L843 116 Q852 105 909 105 Q951 104 978 116 L1025 161 Q1029 166 1023 173 L922 292 Q916 298 911 292 L801 173 Q796 168 800 161 Z"/></clipPath><clipPath id="gh448-buy-diamond-edge-clean" clipPathUnits="userSpaceOnUse"><path d="M878 252 L897 271 L916 294 L911 295 L887 276 Z"/></clipPath></defs><g clip-path="url(#gh448-buy-hud-diamond-mask)"><image href="assets/gh-resources-empty-v276.webp" x="0" y="0" width="2144" height="380"/><g clip-path="url(#gh448-buy-diamond-edge-clean)"><image href="assets/gh-resources-empty-v276.webp" width="2144" height="380" transform="translate(1829 0) scale(-1 1)"/></g></g></svg></span></button>
+ <div id="gh-coop-buy-settings"><label>Ціна курки в діамантах <input id="gh-coop-buy-price-input" type="number" min="1" max="100000" step="1" value="25"></label></div>
+ </div>
+   
     <p id="gh-coop-desc">Поламаний курятник. Курей поки немає.</p>
     <button id="gh-coop-action" type="button">Відремонтувати (тест)</button>
     <section class="gh-coop-eggs-panel" id="gh-coop-eggs-panel" hidden aria-label="Виробництво яєць"><div class="gh-timer-art347"><div class="gh-coop-eggs-heading"><span class="gh-coop-eggs-icon" aria-hidden="true"></span><div><strong id="gh-coop-eggs-amount-label">Яйця</strong><span id="gh-coop-eggs-state" role="status">Виробництво</span></div></div><div class="gh-coop-eggs-meter" id="gh-coop-eggs-meter" role="progressbar" aria-label="Готовність яєць" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gh-coop-eggs-progress"></span><div id="gh-coop-eggs-countdown" class="gh-coop-eggs-countdown" aria-live="off"></div></div></div>
@@ -3139,7 +3218,7 @@ function ghAttachDraggableHen(el, positionObj, saveFn){
  });
  const end=e=>{if(active!==e.pointerId)return; e.stopPropagation();active=null;start=null;saveFn();};
  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
- el.addEventListener('click',e=>{e.stopPropagation();if(!ghOrangeHenEditMode)ghCoopShowDialog();});
+ el.addEventListener('click',e=>{e.stopPropagation();if(!ghOrangeHenEditMode)ghCoopShowDialog('timer');});
  return apply;
 }
 function ghRenderOrangeHen(){
@@ -3219,8 +3298,41 @@ function ghCoopPayRepair(){
 }
 document.getElementById('gh-coop-repair-button').addEventListener('click',ghCoopPayRepair);
 
+
+/* v448: paid hen purchases, independent editable cost, and a live 0/3 counter. */
+const GH_COOP_BUY_COST_KEY='gh-coop-buy-cost-v448';
+let ghCoopBuyCost=25,ghCoopDialogMode='buy';
+try{const raw=localStorage.getItem(GH_COOP_BUY_COST_KEY);if(raw!==null){const n=Number(raw);if(Number.isSafeInteger(n)&&n>=1&&n<=100000)ghCoopBuyCost=n;}}catch(e){}
+function ghCoopRefreshBuy(){
+ const cover=document.getElementById('gh-coop-dialog'),pane=document.getElementById('gh-coop-buy-pane'),open=ghCoopRepaired&&ghCoopDialogMode==='buy';
+ cover.classList.toggle('gh-coop-can-buy',open);pane.hidden=!open;
+ if(!open)return;
+ cover.classList.remove('gh-player-timer');
+ cover.querySelector('.gh-coop-box').setAttribute('aria-labelledby','gh-coop-buy-title');
+ const button=document.getElementById('gh-coop-buy-button'),price=document.getElementById('gh-coop-buy-price'),input=document.getElementById('gh-coop-buy-price-input');
+ price.textContent=String(ghCoopBuyCost);price.parentElement.style.fontSize=ghCoopBuyCost>=10000?'4.4cqw':ghCoopBuyCost>=1000?'5.2cqw':'';
+ document.getElementById('gh-coop-buy-count').textContent=ghCoopHenCount+'/3';
+ document.getElementById('gh-coop-buy-eggs').disabled=ghCoopHenCount===0;
+ button.disabled=ghCoopHenCount>=3||(window.GreenHavenEconomy?.getState()?.diamonds??0)<ghCoopBuyCost;
+ button.setAttribute('aria-label',ghCoopHenCount>=3?'Усі три курки куплені':'Купити курку за '+ghCoopBuyCost+' діамантів');
+ if(document.activeElement!==input)input.value=String(ghCoopBuyCost);
+}
+function ghCoopPayHen(){
+ if(!ghCoopRepaired||ghCoopHenCount>=3)return false;
+ if(!window.GreenHavenEconomy?.buyHen(ghCoopBuyCost)){ghCoopRefreshBuy();return false;}
+ ghCoopHenCount++;ghSaveCoopHenState();ghCoopEggsSync();render();ghCoopUpdateDialog();ghCoopUpdateEggProduction();return true;
+}
+document.getElementById('gh-coop-buy-price-input').addEventListener('change',e=>{
+ const n=Number(e.target.value);
+ if(document.body.classList.contains('gh-debug-visible')&&Number.isSafeInteger(n)&&n>=1&&n<=100000){ghCoopBuyCost=n;try{localStorage.setItem(GH_COOP_BUY_COST_KEY,String(n));}catch(err){}}
+ e.target.value=String(ghCoopBuyCost);ghCoopRefreshBuy();
+});
+document.getElementById('gh-coop-buy-close').addEventListener('click',e=>{e.stopPropagation();if(e.detail>0)e.currentTarget.blur();ghCoopCloseDialog();});
+document.getElementById('gh-coop-buy-button').addEventListener('click',ghCoopPayHen);
+document.getElementById('gh-coop-buy-eggs').addEventListener('click',()=>{if(ghCoopEggsOwned())ghCoopShowDialog('timer');});
+
 function ghCoopUpdateDialog(){
- ghCoopRefreshRepair();
+ ghCoopRefreshRepair();ghCoopRefreshBuy();
  let desc,action;
  if(!ghCoopRepaired){
   desc='Поламаний курятник. Спочатку його потрібно відремонтувати.';
@@ -3248,7 +3360,8 @@ function ghCoopUpdateEggProduction(){
  const panel=document.getElementById('gh-coop-eggs-panel');
  if(!panel)return;
  ghCoopEggsSync();
- const enabled=ghCoopEggsOwned();
+ const enabled=ghCoopEggsOwned()&&ghCoopDialogMode!=='buy';
+ if(!document.getElementById('gh-coop-dialog').hidden)ghCoopRefreshBuy();
  panel.hidden=!enabled;
  panel.closest('[role="presentation"]')?.classList.toggle('gh-player-timer',enabled);
  if(!enabled)return;
@@ -3299,7 +3412,8 @@ document.addEventListener('visibilitychange',()=>{
  ghCoopRefreshReadyBadge();
  if(!document.getElementById('gh-coop-dialog').hidden)ghCoopUpdateEggProduction();
 });
-function ghCoopShowDialog(){
+function ghCoopShowDialog(mode){
+ ghCoopDialogMode=ghCoopRepaired&&(ghCoopHenCount>=3||mode==='timer'&&ghCoopHenCount>0)?'timer':'buy';
  ghCoopUpdateDialog();
  document.getElementById('gh-coop-eggs-feedback').textContent='';
  ghCoopUpdateEggProduction();
@@ -3312,10 +3426,9 @@ document.getElementById('gh-coop-dialog').addEventListener('click',e=>{
 });
 document.getElementById('gh-coop-action').addEventListener('click',()=>{
  if(!ghCoopRepaired){ghCoopPayRepair();return;}
- else if(ghCoopHenCount===0){ghCoopHenCount=1;}
- else if(ghCoopHenCount===1){ghCoopHenCount=2;}
- else if(ghCoopHenCount===2){ghCoopHenCount=3;}
- else{ghCoopRepaired=false;ghCoopHenCount=0;ghOrangeHenEditMode=false;}
+ if(ghCoopHenCount<3){ghCoopPayHen();return;}
+ if(!document.body.classList.contains('gh-debug-visible'))return;
+ ghCoopRepaired=false;ghCoopHenCount=0;ghOrangeHenEditMode=false;
  ghSaveCoopState();ghSaveCoopHenState();ghCoopEggsSync();ghCoopCloseDialog();render();
 });
 document.addEventListener('keydown',e=>{
@@ -3928,6 +4041,7 @@ render();
    repairCowshed(cost,xp){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&Number.isSafeInteger(xp)&&xp>=0&&xp<=100000&&change({diamonds:-cost,xp:xp});},
    repairCoop(cost,xp){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&Number.isSafeInteger(xp)&&xp>=0&&xp<=100000&&change({diamonds:-cost,xp:xp});},
    buyCow(cost){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&change({diamonds:-cost});},
+   buyHen(cost){return Number.isSafeInteger(cost)&&cost>=1&&cost<=100000&&change({diamonds:-cost});},
    getMessage:()=>message,
    // Test-only gold settlement for selling inventory crops.
    creditGold(amount,waitForFlight=false){
