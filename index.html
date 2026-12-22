@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v472</title>
+<title>GreenHaven — мобільна тестова версія v473</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1729,6 +1729,42 @@ body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect:not(:disa
 }
 @media(prefers-reduced-motion:reduce){body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect{transition:none}}
 </style>
+<style id="gh-mill-production-v473">
+/* Match the approved milk layout while preserving manual wheat consumption. */
+body #mill-dialog.gh-player-timer:not(.gh-mill-needs-repair){overflow-y:auto;align-items:safe center;padding:12px!important;background:rgba(6,24,13,.54)}
+#mill-dialog.gh-player-timer #gh473-mill-box{position:relative!important;display:block!important;width:min(91vw,350px,calc(90dvh - 24px))!important;height:min(88.15625vw,339.0625px,calc(87.1875dvh - 23.25px))!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;padding:0!important;box-sizing:border-box!important;container-type:inline-size!important}
+#mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-production.gh-flour-v473:not([hidden]){position:absolute!important;inset:0!important;display:block!important;height:auto!important;min-height:0!important;width:auto!important;z-index:3!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;color:#51290e!important;container-type:inline-size!important;overflow:visible!important}
+#gh473-mill-box .gh473-sr{position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%)!important;overflow:hidden!important;white-space:nowrap}
+#gh473-mill-box .gh473-mill-picture{position:absolute;left:9%;top:24%;width:37%;height:42%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#gh473-mill-box .gh473-mill-picture::before{content:"";display:block;position:absolute;inset:0}
+#gh473-mill-box .gh473-tower{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#gh473-mill-box .gh473-rotor{position:absolute;left:39%;top:41.35%;width:86%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:2}
+#gh473-mill-box .gh473-plane{position:absolute;inset:0;transform:perspective(540px) rotateY(-22deg)}
+#gh473-mill-box .gh473-blades,#gh473-mill-box .gh473-hub{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+#gh473-mill-box .gh473-blades{transform:rotate(-28deg)}
+#gh473-mill-box .gh-flour-v473[data-running="true"] .gh473-blades{animation:gh-mill-rotation 21s linear infinite}
+#gh473-mill-box .gh473-card{position:absolute;left:48%;top:24%;width:43%;height:45%;box-sizing:border-box;border:1.4px solid #c99c59;border-radius:4cqw;background:linear-gradient(145deg,#fff0cc,#f9d899);box-shadow:inset 0 1px 1px #fff9e8,0 1.5px 0 #b78443}
+#gh473-mill-box .gh473-card h4{position:absolute;left:4%;right:4%;top:7%;margin:0;padding:0;text-align:center;color:#51290e;font:900 4.4cqw/1.08 system-ui,sans-serif;letter-spacing:-.045em}
+#gh473-mill-box .gh473-output{position:absolute;left:5%;right:5%;top:37%;height:35%;display:flex;align-items:center;justify-content:center;gap:1cqw;box-sizing:border-box;border:1px solid #d7a65f;border-radius:3cqw;background:#ffedc4a0;font:900 4.3cqw/1.1 system-ui,sans-serif;white-space:nowrap;padding:0 1cqw}
+#gh473-mill-box .gh473-flour{display:block;flex:none;width:30%;aspect-ratio:1;background:url("assets/gh-produce-v363.avif") 100% 100%/200% 200% no-repeat;pointer-events:none}
+#mill-dialog #gh473-mill-box #gh-flour-meter{display:block!important;position:absolute!important;left:5%!important;top:79%!important;width:90%!important;height:15%!important;box-sizing:border-box!important;padding:.45cqw!important;border:.55cqw solid #82450f!important;border-radius:999px!important;background:linear-gradient(#63310d,#a76a2c)!important;box-shadow:inset 0 .45cqw .4cqw #512404!important;margin:0!important;overflow:hidden}
+#mill-dialog #gh473-mill-box #gh-flour-progress{display:block!important;height:100%!important;border-radius:999px!important;background:repeating-linear-gradient(135deg,#ffffff20 0 9px,transparent 9px 18px),linear-gradient(#a9ed35,#6ac30b 55%,#469500)!important;box-shadow:inset 0 1px 1px #e1ff9b!important;transition:width .45s linear}
+#mill-dialog #gh473-mill-box #gh-flour-countdown{position:absolute!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;font:900 3.65cqw/1 system-ui,sans-serif!important;color:#fff5df!important;-webkit-text-stroke:.4cqw #56300f!important;paint-order:stroke fill;text-shadow:0 1px #56300f;white-space:nowrap}
+#gh473-mill-box .gh473-wheat{position:absolute;left:9%;top:69%;width:35%;height:9%;box-sizing:border-box;border:1.2px solid #c99c59;border-radius:999px;background:linear-gradient(#fff1ce,#f9d89e);box-shadow:inset 0 1px 0 #fff9e8,0 1.5px 0 #b78443;display:flex;align-items:center;justify-content:center;gap:1cqw;font:900 4.8cqw/1 system-ui,sans-serif;white-space:nowrap}
+#gh473-mill-box .gh473-wheat img{height:90%;width:25%;object-fit:contain}
+body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start:not([hidden]){display:block!important;position:absolute!important;left:17%!important;right:auto!important;top:79%!important;bottom:auto!important;width:66%!important;height:auto!important;aspect-ratio:4/1!important;min-width:0!important;max-width:none!important;margin:0!important;padding:0!important;transform:none!important;z-index:5!important}
+body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-collect:not([hidden]){position:absolute!important;left:10%!important;top:81%!important;width:80%!important;height:11.5%!important;display:flex!important;align-items:center;justify-content:center;gap:2cqw;box-sizing:border-box!important;margin:0!important;padding:0 3%!important;border:.65cqw solid #2a5d07!important;border-radius:999px!important;background:linear-gradient(#b0ed36,#77c819 13%,#5aa800 55%,#3e8e00 90%,#286800)!important;box-shadow:inset 0 .5cqw 0 #d9ff8e,inset 0 -.75cqw 0 #236a03,0 .5cqw 0 #194607!important;color:#fff6e6!important;font:900 5.4cqw/1 system-ui,sans-serif!important;-webkit-text-stroke:.55cqw #31570c;paint-order:stroke fill;text-shadow:0 .3cqw #31570c!important;white-space:nowrap;cursor:pointer;transition:transform 90ms ease,filter 90ms ease;touch-action:manipulation}
+body #mill-dialog #gh473-mill-box #gh-flour-collect:disabled{background:linear-gradient(#c1b8ad,#9c9184 55%,#80776b)!important;border-color:#655b50!important;box-shadow:inset 0 .5cqw 0 #eee5db,inset 0 -.75cqw 0 #655b50,0 .5cqw 0 #50463e!important;-webkit-text-stroke:.55cqw #62584c;text-shadow:0 .3cqw #62584c!important;cursor:default;opacity:1!important}
+body #mill-dialog #gh473-mill-box #gh-flour-collect:not(:disabled):active{transform:translateY(2px) scale(.97,.94)!important;filter:brightness(.84);box-shadow:inset 0 .5cqw 0 #c5ed73,inset 0 -.3cqw 0 #236a03,0 .15cqw 0 #194607!important}
+#gh473-mill-box #gh-flour-collect .gh473-flour{width:10cqw;height:10cqw}
+body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-feedback:not(:empty){position:absolute!important;left:9%;right:9%;top:104%;margin:0!important;display:block!important;padding:4px 8px;border-radius:8px;background:#fff0cc;color:#51290e!important;font:700 11px/1.25 system-ui,sans-serif}
+body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box{margin-bottom:145px}
+body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box #mill-action{position:absolute!important;left:8%;top:105%;width:84%;margin:0!important}
+body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box #gh-mill-wheat-editor{position:absolute!important;left:8%;top:120%;width:84%;margin:0!important;padding:5px;box-sizing:border-box;background:#ffe8bb;border:1px solid #a87b42;border-radius:8px;justify-content:space-between}
+body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-test:not([hidden]){position:absolute!important;top:138%;left:35%;width:30%!important;margin:0!important}
+body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-feedback:not(:empty){top:151%}
+@media(prefers-reduced-motion:reduce){#gh473-mill-box .gh473-blades{animation:none!important}#gh473-mill-box #gh-flour-collect{transition:none!important}}
+</style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
@@ -1836,23 +1872,29 @@ body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect:not(:disa
  </section>
 </div>
 <div class="mill-dialog-cover" id="mill-dialog" hidden role="presentation">
-  <section class="mill-dialog-box" role="dialog" aria-modal="true" aria-labelledby="mill-dialog-title">
+  <section id="gh473-mill-box" class="mill-dialog-box" role="dialog" aria-modal="true" aria-labelledby="mill-dialog-title">
     <div class="mill-dialog-top"><strong id="mill-dialog-title">Поламаний млин</strong><button id="mill-close" type="button" aria-label="Закрити">✕</button></div>
     <p id="mill-dialog-description">Млин ще не куплений. Лопаті нерухомі.</p>
     <p class="mill-status-line" id="mill-status">🔒 Неактивний</p>
     <button class="mill-action" id="mill-action" type="button">🔨 Відремонтувати (тест)</button>
-    <section id="gh-flour-production" class="gh-flour-production" hidden aria-label="Виробництво борошна"><div class="gh-timer-art347"><div class="gh-flour-heading">
-        <span class="gh-flour-jar" aria-hidden="true"></span>
-        <div><strong id="gh-flour-amount-label">Борошно</strong><span id="gh-flour-status" role="status">Виробляється</span></div>
-      </div><div class="gh-flour-meter" id="gh-flour-meter" role="progressbar" aria-label="Готовність борошна" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gh-flour-progress"></span><div id="gh-flour-countdown" class="gh-flour-countdown" aria-live="off"></div></div></div>
-      
-      
-      <button id="gh-flour-collect" type="button" hidden>🌾 Зібрати 1 мішок борошна</button>
-      <button id="gh-flour-start" type="button" hidden aria-label="Запустити млин"><span class="gh-mill-seat" aria-hidden="true"></span><span class="gh-mill-moving-face" aria-hidden="true"><span id="gh-flour-wheat-count">0/10</span></span><span class="gh-mill-frame" aria-hidden="true"></span></button>
-      <label id="gh-mill-wheat-editor">Пшениці на запуск <input id="gh-mill-wheat-cost" type="number" min="1" max="1000000000" step="1" value="10"></label>
-      <button id="gh-flour-test" type="button" hidden>⚡ Тест</button>
-      <div id="gh-flour-feedback" role="status" aria-live="polite"></div>
-    </section>
+    <section id="gh-flour-production" class="gh-flour-production gh-flour-v473" hidden aria-label="Виробництво борошна">
+ <div class="gh473-mill-picture" role="img" aria-label="Відремонтований млин">
+  <img class="gh473-tower" src="assets/asset_009_470ee4978aaf1355.webp" alt="" draggable="false">
+  <div class="gh473-rotor"><div class="gh473-plane"><img class="gh473-blades" src="assets/asset_010_f536808705f46e0b.webp" alt="" draggable="false"><img class="gh473-hub" src="assets/asset_011_13b45a06277c165b.webp" alt="" draggable="false"></div></div>
+ </div>
+ <div class="gh473-card">
+  <h4>Виробництво<br>борошна</h4>
+  <div class="gh473-output"><span class="gh473-flour" aria-hidden="true"></span><strong id="gh-flour-amount-label">+1 мішок</strong></div>
+  <div class="gh-flour-meter" id="gh-flour-meter" role="progressbar" aria-label="Готовність борошна" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="gh-flour-progress"></span><div id="gh-flour-countdown" class="gh-flour-countdown" aria-live="off"></div></div>
+ </div>
+ <span id="gh-flour-status" class="gh473-sr" role="status"></span>
+ <div class="gh473-wheat"><img src="assets/gh-warehouse-wheat-v296.webp" alt="" aria-hidden="true" draggable="false"><span id="gh473-wheat-stock">0/10</span></div>
+ <button id="gh-flour-collect" type="button" hidden disabled><span class="gh473-flour" aria-hidden="true"></span><span>Зібрати борошно</span></button>
+ <button id="gh-flour-start" type="button" hidden aria-label="Запустити млин"><span class="gh-mill-seat" aria-hidden="true"></span><span class="gh-mill-moving-face" aria-hidden="true"><span id="gh-flour-wheat-count">0/10</span></span><span class="gh-mill-frame" aria-hidden="true"></span></button>
+ <label id="gh-mill-wheat-editor">Пшениці на запуск <input id="gh-mill-wheat-cost" type="number" min="1" max="1000000000" step="1" value="10"></label>
+ <button id="gh-flour-test" type="button" hidden>⚡ Тест</button>
+ <div id="gh-flour-feedback" role="status" aria-live="polite"></div>
+ </section>
     <div id="gh-mill-repair-frame" hidden aria-hidden="true"></div>
 <div id="gh-mill-repair-pane" hidden>
  <span class="gh-mr-art gh-mr-title" role="img" aria-label="Млин"></span>
@@ -2128,15 +2170,16 @@ function ghFlourUpdatePanel(){
  if(!hasHives){ghMillRefreshRepair();return;}
  const count=ghFlourAmount(),left=ghFlourTimeLeft(),ready=ghFlourReady(),running=ghFlourRunning();
  const percent=ready?100:Math.max(0,Math.min(100,(1-left/GH_FLOUR_DURATION)*100));
- document.getElementById('gh-flour-amount-label').textContent="Борошно";
+ document.getElementById('gh-flour-amount-label').textContent='+'+count+' мішок';
+ panel.dataset.running=String(running);
  document.getElementById('gh-flour-status').textContent=ready?'Готово до збору!':running?'Виробляється':'Очікує запуску';
  document.getElementById('gh-flour-progress').style.width=percent.toFixed(2)+'%';
  document.getElementById('gh-flour-meter').setAttribute('aria-valuenow',String(Math.round(percent)));
  document.getElementById('gh-flour-countdown').textContent=ready
   ?'Готово!'
   :running?''+ghFlourFormatTime(left):'Очікує запуску';
- document.getElementById('gh-flour-collect').textContent='🌾 Зібрати борошно · '+count+' шт.';
- document.getElementById('gh-flour-collect').hidden=!ready;
+ document.getElementById('gh-flour-collect').hidden=!(ready||running);
+ document.getElementById('gh-flour-collect').disabled=!ready;
  document.getElementById('gh-flour-test').hidden=!running;
  const start=document.getElementById('gh-flour-start');
  const stock=ghMillWheatStock(),label=stock+'/'+ghMillWheatCost;
@@ -2145,6 +2188,7 @@ function ghFlourUpdatePanel(){
  start.setAttribute('aria-disabled',String(stock<ghMillWheatCost));
  start.setAttribute('aria-label','Запустити млин. Пшениця: '+stock+' з '+ghMillWheatCost);
  counter.textContent=label;
+ const stockLabel=document.getElementById('gh473-wheat-stock');stockLabel.textContent=label;stockLabel.style.fontSize=Math.min(4.8,38/label.length)+'cqw';
  counter.style.setProperty('--gh-count-size',Math.min(6,24/label.length)+'cqw');
  const costInput=document.getElementById('gh-mill-wheat-cost');
  if(document.activeElement!==costInput)costInput.value=String(ghMillWheatCost);
@@ -2159,7 +2203,7 @@ function ghCollect_flour(){
   return false;
  }
  ghFlourStartedAt=null;ghFlourSave();
- feedback.textContent='✅ Борошно зібрано: '+amount+' шт. Додано на склад.';
+ feedback.textContent='';
  ghFlourRefreshReadyBadge();ghFlourUpdatePanel();
  return true;
 }
