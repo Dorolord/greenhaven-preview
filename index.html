@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v470</title>
+<title>GreenHaven — мобільна тестова версія v471</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1690,11 +1690,11 @@ body:not(.gh-debug-visible) #apiary-dialog:not(.gh-player-timer) .apiary-dialog-
 #apiary-dialog:not(.gh-player-timer),body.gh-debug-visible #apiary-dialog,body.gh-debug-visible #mill-dialog.gh-player-timer,body.gh-debug-visible #gh-milk-dialog.gh-player-timer{overflow-y:auto;align-items:safe center;padding:12px!important}
 #apiary-dialog .apiary-dialog-top,#mill-dialog.gh-player-timer .mill-dialog-top{min-height:0!important}
 </style>
-<style id="gh-milk-production-v470">
+<style id="gh-milk-production-v471">
 /* Approved milk production concept. Only the owned-cow view is affected. */
 body #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy){overflow-y:auto;align-items:safe center;padding:12px!important;background:rgba(6,24,13,.54)}
 body:not(.gh-debug-visible) #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy) .gh-milk-box,
-body.gh-debug-visible #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy) .gh-milk-box{position:relative!important;display:block!important;width:min(91vw,350px,calc(90dvh - 24px))!important;aspect-ratio:320/310!important;height:auto!important;min-height:0!important;max-height:none!important;padding:0!important;box-sizing:border-box!important;container-type:inline-size!important}
+body.gh-debug-visible #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy) .gh-milk-box{position:relative!important;display:block!important;width:min(91vw,350px,calc(90dvh - 24px))!important;aspect-ratio:auto!important;height:min(88.15625vw,339.0625px,calc(87.1875dvh - 23.25px))!important;min-height:0!important;max-height:none!important;padding:0!important;box-sizing:border-box!important;container-type:inline-size!important}
 body #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy) .gh-milk-box:has(>#gh-milk-production:not([hidden])){padding:0!important}
 body #gh-milk-dialog.gh-player-timer #gh-milk-description{display:none!important}
 body #gh-milk-dialog.gh-player-timer #gh-milk-production.gh-milk-v469:not([hidden]){position:absolute!important;inset:0!important;display:block!important;height:auto!important;min-height:0!important;width:auto!important;clear:none!important;z-index:3!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;color:#51290e!important;container-type:inline-size!important;overflow:visible!important}
@@ -1714,6 +1714,11 @@ body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect:disabled{
 body #gh-milk-dialog.gh-player-timer #gh-milk-production.gh-milk-v469 #gh-milk-feedback:not(:empty){position:absolute!important;left:9%;right:9%;top:101%;margin:0!important;display:block!important;padding:4px 8px;border-radius:8px;background:#fff0cc;color:#51290e!important;font:700 11px/1.25 system-ui,sans-serif}
 body.gh-debug-visible #gh-milk-dialog.gh-player-timer .gh-milk-box{margin-bottom:85px}
 body.gh-debug-visible #gh-milk-dialog.gh-player-timer #gh-milk-test:not([hidden]){position:absolute;top:112%;left:35%;width:30%;margin:0}
+/* A real explicit height, not an aspect-ratio hint; isolated from legacy compact timer rules. */
+#gh-milk-dialog.gh-player-timer #gh471-milk-box[data-milk-layout="full"]{width:min(91vw,350px,calc(90dvh - 24px))!important;height:min(88.15625vw,339.0625px,calc(87.1875dvh - 23.25px))!important;aspect-ratio:auto!important;min-height:0!important;max-height:none!important;padding:0!important;display:block!important}
+#gh471-milk-box[data-milk-layout="full"] #gh-milk-production .gh469-card h4{font-size:4.4cqw;line-height:1.08}
+#gh471-milk-box[data-milk-layout="full"] #gh-milk-production .gh469-output{top:37%;height:35%}
+#gh471-milk-box[data-milk-layout="full"] #gh-milk-collect .gh469-milk{width:10cqw!important;height:10cqw!important;transform:none}
 </style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
@@ -1888,7 +1893,7 @@ body.gh-debug-visible #gh-milk-dialog.gh-player-timer #gh-milk-test:not([hidden]
 
 
 <div id="gh-milk-dialog" hidden role="presentation">
- <section class="gh-milk-box" role="dialog" aria-modal="true" aria-labelledby="gh-milk-title">
+ <section id="gh471-milk-box" class="gh-milk-box" role="dialog" aria-modal="true" aria-labelledby="gh-milk-title">
    <button id="gh-milk-close" type="button" aria-label="Закрити">✕</button>
    <h3 id="gh-milk-title">🐄 Хлів</h3>
  <div id="gh-cowshed-repair-pane" hidden>
@@ -3190,6 +3195,20 @@ function ghMilkUpdateDialog(){
  production.closest('[role="presentation"]')?.classList.toggle('gh-player-timer',owned);
  ghCowshedRefreshRepair();
  ghCowRefreshBuy();
+ // Enforce the approved production dimensions only while a cow is owned.
+ // Clear the inline overrides when the repair or purchase pane becomes active.
+ const milkBox=document.getElementById('gh471-milk-box');
+ if(owned){
+  milkBox.dataset.milkLayout='full';
+  milkBox.style.setProperty('width','min(91vw,350px,calc(90dvh - 24px))','important');
+  milkBox.style.setProperty('height','min(88.15625vw,339.0625px,calc(87.1875dvh - 23.25px))','important');
+  milkBox.style.setProperty('aspect-ratio','auto','important');
+  milkBox.style.setProperty('min-height','0','important');
+  milkBox.style.setProperty('max-height','none','important');
+ }else{
+  delete milkBox.dataset.milkLayout;
+  for(const prop of ['width','height','aspect-ratio','min-height','max-height'])milkBox.style.removeProperty(prop);
+ }
  locked.hidden=owned;
  document.getElementById('gh-milk-description').textContent=!ghCowshedRepaired
   ?'Хлів потребує ремонту.'
