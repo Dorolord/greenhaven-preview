@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v474</title>
+<title>GreenHaven — мобільна тестова версія v475</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1897,7 +1897,7 @@ body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start:not([aria-disa
  <span id="gh-flour-status" class="gh473-sr" role="status"></span>
  <div class="gh473-wheat"><img src="assets/gh-warehouse-wheat-v296.webp" alt="" aria-hidden="true" draggable="false"><span id="gh473-wheat-stock">0/10</span></div>
  <button id="gh-flour-collect" type="button" hidden disabled><span class="gh473-flour" aria-hidden="true"></span><span>Зібрати борошно</span></button>
- <button id="gh-flour-start" type="button" hidden aria-label="Запустити млин"><img class="gh474-start-wheat" src="assets/gh-warehouse-wheat-v296.webp" alt="" aria-hidden="true" draggable="false"><span>Запустити</span><span id="gh-flour-wheat-count" class="gh474-start-count" aria-hidden="true">0/10</span></button>
+ <button id="gh-flour-start" type="button" hidden aria-label="Запустити млин"><img class="gh474-start-wheat" src="assets/gh-warehouse-wheat-v296.webp" alt="" aria-hidden="true" draggable="false"><span>Запустити</span></button>
  <label id="gh-mill-wheat-editor">Пшениці на запуск <input id="gh-mill-wheat-cost" type="number" min="1" max="1000000000" step="1" value="10"></label>
  <button id="gh-flour-test" type="button" hidden>⚡ Тест</button>
  <div id="gh-flour-feedback" role="status" aria-live="polite"></div>
@@ -2190,13 +2190,10 @@ function ghFlourUpdatePanel(){
  document.getElementById('gh-flour-test').hidden=!running;
  const start=document.getElementById('gh-flour-start');
  const stock=ghMillWheatStock(),label=stock+'/'+ghMillWheatCost;
- const counter=document.getElementById('gh-flour-wheat-count');
  start.hidden=running||ready;
  start.setAttribute('aria-disabled',String(stock<ghMillWheatCost));
  start.setAttribute('aria-label','Запустити млин. Пшениця: '+stock+' з '+ghMillWheatCost);
- counter.textContent=label;
  const stockLabel=document.getElementById('gh473-wheat-stock');stockLabel.textContent=label;stockLabel.style.fontSize=Math.min(4.8,38/label.length)+'cqw';
- counter.style.setProperty('--gh-count-size',Math.min(6,24/label.length)+'cqw');
  const costInput=document.getElementById('gh-mill-wheat-cost');
  if(document.activeElement!==costInput)costInput.value=String(ghMillWheatCost);
  document.getElementById('mill-status').textContent=running?'⚙️ Працює':ready?'✅ Борошно готове':'⏸ Очікує запуску';
