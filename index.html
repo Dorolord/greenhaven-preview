@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v475</title>
+<title>GreenHaven — мобільна тестова версія v476</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1133,15 +1133,6 @@ body :is(#gh-milk-dialog,#gh-coop-dialog,#apiary-dialog,#mill-dialog)[hidden] *{
 }
 #mill-dialog #gh-flour-start[aria-disabled="true"]{cursor:not-allowed}
 #mill-dialog #gh-flour-start:focus-visible{outline:2px solid #ffdf76;outline-offset:2px}
-#mill-dialog #gh-flour-wheat-count{
- position:absolute;left:74.4%;width:19.4%;top:30%;height:40%;box-sizing:border-box;
- display:grid;place-items:center;border-radius:999px;padding:0 1px;
- background:linear-gradient(#173a04,#285e07);border:1px solid #78a62b;
- box-shadow:inset 0 1px 2px #123600;
- font:900 11px/1 system-ui,sans-serif;font-size:var(--gh-count-size,6cqw);
- color:#fff4c5;white-space:nowrap;text-shadow:0 1px 1px #203c04;
- pointer-events:none;font-variant-numeric:tabular-nums;
-}
 body:not(.gh-debug-visible) #mill-dialog.gh-player-timer #gh-flour-start:not([hidden]){
  left:21%!important;right:21%!important;width:58%!important;height:auto!important;
  aspect-ratio:4/1!important;bottom:12%!important;padding:0!important;max-width:none!important;margin:0!important;
@@ -1766,11 +1757,14 @@ body.gh-debug-visible #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-fee
 @media(prefers-reduced-motion:reduce){#gh473-mill-box .gh473-blades{animation:none!important}#gh473-mill-box #gh-flour-collect{transition:none!important}}
 /* Start and collect share the exact same geometry and green button face. */
 body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start .gh474-start-wheat{display:block;flex:none;width:10cqw;height:10cqw;object-fit:contain;pointer-events:none}
-body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start #gh-flour-wheat-count{position:static;display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:11cqw;max-width:27cqw;padding:.8cqw 1.5cqw;box-sizing:border-box;border-radius:999px;border:1px solid #83b837;background:linear-gradient(#245306,#39780a);box-shadow:inset 0 1px 2px #163e05;font:900 min(4.4cqw,var(--gh-count-size,4.4cqw))/1 system-ui,sans-serif;color:#fff6e6;-webkit-text-stroke:0;text-shadow:0 1px #254b0a;white-space:nowrap}
 body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start[aria-disabled="true"]:not([hidden]){background:linear-gradient(#c1b8ad,#9c9184 55%,#80776b)!important;border-color:#655b50!important;box-shadow:inset 0 .5cqw 0 #eee5db,inset 0 -.75cqw 0 #655b50,0 .5cqw 0 #50463e!important;-webkit-text-stroke:.55cqw #62584c;text-shadow:0 .3cqw #62584c!important;cursor:not-allowed}
-body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start[aria-disabled="true"] #gh-flour-wheat-count{background:#766d62;border-color:#aaa093;box-shadow:none;text-shadow:none}
 body #mill-dialog.gh-player-timer #gh473-mill-box #gh-flour-start:not([aria-disabled="true"]):is(:active,.is-pressed):not([hidden]){transform:translateY(2px) scale(.97,.94)!important;filter:brightness(.84)!important;box-shadow:inset 0 .5cqw 0 #c5ed73,inset 0 -.3cqw 0 #236a03,0 .15cqw 0 #194607!important}
 @media(prefers-reduced-motion:reduce){#gh473-mill-box #gh-flour-start{transition:none!important}}
+</style>
+<style id="gh-mill-start-clean-v476">
+/* Keep only the wheat icon and the action label inside the start button. */
+#mill-dialog #gh473-mill-box #gh-flour-start #gh-flour-wheat-count,
+#mill-dialog #gh473-mill-box #gh-flour-start .gh474-start-count{display:none!important}
 </style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
