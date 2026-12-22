@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v471</title>
+<title>GreenHaven — мобільна тестова версія v472</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1690,7 +1690,7 @@ body:not(.gh-debug-visible) #apiary-dialog:not(.gh-player-timer) .apiary-dialog-
 #apiary-dialog:not(.gh-player-timer),body.gh-debug-visible #apiary-dialog,body.gh-debug-visible #mill-dialog.gh-player-timer,body.gh-debug-visible #gh-milk-dialog.gh-player-timer{overflow-y:auto;align-items:safe center;padding:12px!important}
 #apiary-dialog .apiary-dialog-top,#mill-dialog.gh-player-timer .mill-dialog-top{min-height:0!important}
 </style>
-<style id="gh-milk-production-v471">
+<style id="gh-milk-production-v472">
 /* Approved milk production concept. Only the owned-cow view is affected. */
 body #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy){overflow-y:auto;align-items:safe center;padding:12px!important;background:rgba(6,24,13,.54)}
 body:not(.gh-debug-visible) #gh-milk-dialog.gh-player-timer:not(.gh-cowshed-needs-repair):not(.gh-cowshed-can-buy) .gh-milk-box,
@@ -1719,6 +1719,15 @@ body.gh-debug-visible #gh-milk-dialog.gh-player-timer #gh-milk-test:not([hidden]
 #gh471-milk-box[data-milk-layout="full"] #gh-milk-production .gh469-card h4{font-size:4.4cqw;line-height:1.08}
 #gh471-milk-box[data-milk-layout="full"] #gh-milk-production .gh469-output{top:37%;height:35%}
 #gh471-milk-box[data-milk-layout="full"] #gh-milk-collect .gh469-milk{width:10cqw!important;height:10cqw!important;transform:none}
+/* Milk collect: tactile press with a short release, without changing its position. */
+body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect{
+ transform-origin:center center;transition:transform 90ms ease,filter 90ms ease;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect:not(:disabled):active{
+ transform:translateY(2px) scale(.97,.94)!important;filter:brightness(.84);
+ box-shadow:inset 0 .5cqw 0 #c5ed73,inset 0 -.3cqw 0 #236a03,0 .15cqw 0 #194607!important;
+}
+@media(prefers-reduced-motion:reduce){body #gh-milk-dialog #gh-milk-production.gh-milk-v469 #gh-milk-collect{transition:none}}
 </style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
@@ -3250,11 +3259,17 @@ function ghCollect_milk(){
  }
  ghMilkStartedAt=Date.now();
  ghMilkSave();
- feedback.textContent='✅ Зібрано '+GH_MILK_AMOUNT+' молока! Додано на склад.';
+ feedback.textContent='';
  ghMilkRefreshReadyBadge();ghMilkUpdateDialog();
  return true;
 }
-document.getElementById('gh-milk-collect').addEventListener('click',ghCollect_milk);
+document.getElementById('gh-milk-collect').addEventListener('click',e=>{
+ const button=e.currentTarget;
+ if(!ghCollect_milk())return;
+ if(typeof button.animate==='function'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  button.animate([{transform:'translateY(2px) scale(.97,.94)',filter:'brightness(.87)'},{transform:'translateY(0) scale(1)',filter:'brightness(1)'}],{duration:160,easing:'ease-out'});
+ }
+});
 document.getElementById('gh-milk-test').addEventListener('click',()=>{
  if(!ghMilkOwned())return;
  ghMilkStartedAt=Date.now()-GH_MILK_DURATION;ghMilkSave();
