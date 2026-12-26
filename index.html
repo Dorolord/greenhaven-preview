@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v480</title>
+<title>GreenHaven — мобільна тестова версія v481</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1835,6 +1835,9 @@ body #apiary-dialog #gh477-apiary-box #gh477-open-buy{transition:transform 90ms 
 body #apiary-dialog #gh477-apiary-box #gh477-open-buy:not(:disabled):active{transform:translateY(2px) scale(.97,.94)!important;filter:brightness(.85)}
 @media(prefers-reduced-motion:reduce){#gh477-apiary-box #gh477-open-buy{transition:none!important}}
 </style>
+<style id="gh-pets-release-v481">
+#gh-dog-editor-label[hidden],#gh-dog-edit-toggle[hidden]{display:none!important}
+</style>
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
@@ -1861,9 +1864,9 @@ body #apiary-dialog #gh477-apiary-box #gh477-open-buy:not(:disabled):active{tran
 <div id="gh-chimney-smoke" aria-label="Анімований дим із комина" title="Дим із комина">
  <img id="gh-chimney-smoke-image" src="assets/asset_003_2ba06c221e6a56d2.webp" draggable="false" alt="">
 </div>
-<div class="gh-dog-editor" aria-label="Керування собакою та димом">
-  <span>🐶 Собака</span>
-  <button id="gh-dog-edit-toggle" type="button">Пересувати</button>
+<div class="gh-dog-editor" aria-label="Керування димом">
+  <span id="gh-dog-editor-label" hidden>🐶 Собака</span>
+  <button id="gh-dog-edit-toggle" type="button" hidden>Пересувати</button>
   <button id="gh-smoke-edit-toggle" type="button">💨 Рухати дим</button>
 </div>
 
@@ -4039,7 +4042,7 @@ function drawRoutes(){
  routes.innerHTML=stones.join('');
 }
 document.getElementById('toggle').onclick=()=>{const on=document.getElementById('paths').classList.toggle('on');document.getElementById('toggle').textContent='Стежки: '+(on?'увімк.':'вимк.');document.getElementById('toggle').classList.toggle('active',on)};
-document.getElementById('reset').onclick=()=>{items=structuredClone(original);unlockedBeds=1;saveBedAccess();ghBedSoilLook={};ghSaveBedSoilLook();ghCarrotStages={1:1};ghSaveCarrotStages();ghCowPosition={...GH_COW_POSITION_DEFAULT};ghSaveCowPosition();ghApiaryHivePositions=GH_APIARY_HIVES_DEFAULT.map(h=>({...h}));ghSaveApiaryHivePositions();ghMapHivePositions=GH_APIARY_FIXED_HIVE_POSITIONS.map(h=>({...h}));ghSaveMapHives();ghSelectedHiveIndex=0;ghHiveEditMode=true;ghApiaryHiveCount=0;ghSaveApiaryHiveCount();ghHoneySync();ghCowshedRepaired=false;ghCowCount=0;ghSaveCowshedRepair();ghSaveCowPurchased();ghMilkSync();ghCoopRepaired=false;ghCoopHenCount=0;ghOrangeHenEditMode=false;ghSaveCoopHenState();ghSaveCoopState();ghCoopEggsSync();ghOrangeHenPosition={...GH_ORANGE_HEN_DEFAULT};ghSaveOrangeHenPosition();ghFamilyHenPosition={...GH_FAMILY_HEN_DEFAULT};ghSaveFamilyHenPosition();ghRoosterPosition={...GH_ROOSTER_DEFAULT};ghSaveRoosterPosition();ghDogPosition={...GH_DOG_DEFAULT};ghSaveDogPosition();ghDogEditMode=true;ghSmokePosition={...GH_SMOKE_DEFAULT};ghSmokeEditMode=false;ghSaveSmokePosition();ghUpdateSmokeElement();save();render()};
+document.getElementById('reset').onclick=()=>{items=structuredClone(original);unlockedBeds=1;saveBedAccess();ghBedSoilLook={};ghSaveBedSoilLook();ghCarrotStages={1:1};ghSaveCarrotStages();ghCowPosition={...GH_COW_POSITION_DEFAULT};ghSaveCowPosition();ghApiaryHivePositions=GH_APIARY_HIVES_DEFAULT.map(h=>({...h}));ghSaveApiaryHivePositions();ghMapHivePositions=GH_APIARY_FIXED_HIVE_POSITIONS.map(h=>({...h}));ghSaveMapHives();ghSelectedHiveIndex=0;ghHiveEditMode=true;ghApiaryHiveCount=0;ghSaveApiaryHiveCount();ghHoneySync();ghCowshedRepaired=false;ghCowCount=0;ghSaveCowshedRepair();ghSaveCowPurchased();ghMilkSync();ghCoopRepaired=false;ghCoopHenCount=0;ghOrangeHenEditMode=false;ghSaveCoopHenState();ghSaveCoopState();ghCoopEggsSync();ghOrangeHenPosition={...GH_ORANGE_HEN_DEFAULT};ghSaveOrangeHenPosition();ghFamilyHenPosition={...GH_FAMILY_HEN_DEFAULT};ghSaveFamilyHenPosition();ghRoosterPosition={...GH_ROOSTER_DEFAULT};ghSaveRoosterPosition();ghDogPosition={...GH_DOG_DEFAULT};ghSaveDogPosition();ghDogEditMode=GH_FEATURE_DOG;ghSmokePosition={...GH_SMOKE_DEFAULT};ghSmokeEditMode=false;ghSaveSmokePosition();ghUpdateSmokeElement();save();render()};
 const serialize=()=>JSON.stringify({project:'GreenHaven',type:'farm-layout',version:2,objects:items,cowPosition:ghCowPosition,apiaryHivePositions:ghApiaryHivePositions,apiaryMapHives:ghMapHivePositions,apiaryHivesSizeVersion:78,apiaryOwnedHives:ghApiaryHiveCount,bedTilledStates:Object.fromEntries(Array.from({length:6},(_,i)=>[String(i+1),ghBedIsTilled(i+1)])),carrotGrowthStages:Object.fromEntries(Array.from({length:6},(_,i)=>[String(i+1),ghCarrotStages[i+1]||0])),cowshedRepaired:ghCowshedRepaired,cowPurchased:Boolean(ghCowCount),chickenCoopRepaired:ghCoopRepaired,chickenCount:ghCoopRepaired?ghCoopHenCount:0,orangeHenPosition:ghOrangeHenPosition,orangeHenSizeVersion:95,familyHenPosition:ghFamilyHenPosition,familyHenSizeVersion:94,roosterPosition:ghRoosterPosition,roosterSizeVersion:99,dogPosition:ghDogPosition,dogSizeVersion:3,smokePosition:ghSmokePosition,smokeAnimationVersion:1},null,2);
 document.getElementById('copy').onclick=async(e)=>{try{await navigator.clipboard.writeText(serialize());e.target.textContent='Скопійовано ✓';setTimeout(()=>e.target.textContent='Скопіювати план',1600)}catch(e){alert('Натисни «Зберегти план»')}};
 document.getElementById('import').onclick=()=>document.getElementById('json-import').click();
@@ -4141,6 +4144,8 @@ document.getElementById('json-import').addEventListener('change',async e=>{
   finally{e.target.value=''}
 });
 document.getElementById('download').onclick=()=>{const blob=new Blob([serialize()],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GreenHaven-layout.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),500)};
+/* Initial release: pets are deferred. Preserve artwork and saved position for a future update. */
+const GH_FEATURE_DOG=false;
 const GH_DOG_GIF='assets/asset_054_ea1d97be928fe9e0.gif';
 const GH_DOG_STILL='assets/asset_055_fcaa3dceb5998b3d.webp';
 const GH_DOG_POSITION_KEY='gh-house-dog-position-v133';
@@ -4162,7 +4167,7 @@ let ghDogPosition=(()=>{
   }catch(e){}
   return {...GH_DOG_DEFAULT};
 })();
-let ghDogEditMode=true;
+let ghDogEditMode=GH_FEATURE_DOG;
 let ghDogLoopSeq=0;
 function ghSaveDogPosition(){
   try{localStorage.setItem(GH_DOG_POSITION_KEY,JSON.stringify(ghDogPosition));}catch(e){}
@@ -4223,6 +4228,7 @@ function ghAttachDraggableDog(el){
 }
 function ghRenderHouseDog(){
   world.querySelectorAll('[data-gh-house-dog]').forEach(el=>el.remove());
+  if(!GH_FEATURE_DOG)return;
   const el=document.createElement('div');
   el.className='gh-house-dog';
   el.dataset.ghHouseDog='guard';
@@ -4238,10 +4244,16 @@ function ghRenderHouseDog(){
   ghStartDogLoop(img);
   ghUpdateDogEditUI();
 }
-document.getElementById('gh-dog-edit-toggle').addEventListener('click',()=>{
-  ghDogEditMode=!ghDogEditMode;
-  ghRenderHouseDog();
-});
+if(GH_FEATURE_DOG){
+  document.getElementById('gh-dog-editor-label').hidden=false;
+  const dogToggle=document.getElementById('gh-dog-edit-toggle');
+  dogToggle.hidden=false;
+  dogToggle.closest('.gh-dog-editor').setAttribute('aria-label','Керування собакою та димом');
+  dogToggle.addEventListener('click',()=>{
+    ghDogEditMode=!ghDogEditMode;
+    ghRenderHouseDog();
+  });
+}
 
 
 /* GreenHaven v135: continuous transparent smoke with independent positioning. */
