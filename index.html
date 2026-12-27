@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v503</title>
+<title>GreenHaven — мобільна тестова версія v504</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -2846,7 +2846,7 @@ function plotMarkup(item){
  const image=tilled?GH_SQUARE_BED_SPRITE:GH_CLOSED_BED_V3;
  const label=(tilled?'Перекопана грядка ':'Не перекопана грядка ')+n;
   const seedLayer=ghCornPreviewActive(n)
-   ? '<img class="gh-corn-preview-sprite" data-growth="'+ghCornPreviewStages[n]+'" draggable="false" alt="Кукурудза, стадія '+ghCornPreviewStages[n]+'" src="assets/gh-corn-stage'+ghCornPreviewStages[n]+'-v'+(ghCornPreviewStages[n]===1?503:500)+'.avif">'
+   ? '<img class="gh-corn-preview-sprite" data-growth="'+ghCornPreviewStages[n]+'" draggable="false" alt="Кукурудза, стадія '+ghCornPreviewStages[n]+'" src="assets/gh-corn-stage'+ghCornPreviewStages[n]+'-v'+(ghCornPreviewStages[n]===1?504:500)+'.avif">'
    : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===1
    ? '<img class="gh-pumpkin-seed-stage1" draggable="false" alt="Гарбуз, стадія 1: насіння у земляній лунці" src="'+GH_PUMPKIN_STAGE1_SPRITE+'">'
    : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===2
