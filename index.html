@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v498</title>
+<title>GreenHaven — мобільна тестова версія v499</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -3269,22 +3269,21 @@ for (const o of items) if(o.id.startsWith("plot-")) {
   if (o.y === 63.9) o.y=68.5;
   else if (o.y === 72.7) o.y=76.7;
 }
-/* v498: recover the garden and its beds as a single approved layout.
-   The old drag clamp pushed the 128.7%-wide garden to x=35.65%,
-   then separately clamped the left beds, compressing the first column gap. */
+/* v499: one-time restore of the approved garden coordinates on every device,
+   including devices that previously consumed the v497 recovery parameter. */
 try {
  const url=new URL(location.href);
- const garden=items.find(o=>o.id==='garden');
- const brokenGarden= Math.abs(garden.x-35.65)<0.02;
- if(url.searchParams.get('restoreBeds')==='1'||brokenGarden){
-  const approved=GH_V267_USER_PLAN.objects;
-  const affected=items.filter(o=>o.id==='garden'||o.id.startsWith('plot-'));
-  try{localStorage.setItem('gh-garden-layout-backup-v498',JSON.stringify(affected));}catch(e){}
+ const marker='gh-approved-garden-restored-v499';
+ const affected=items.filter(o=>o.id==='garden'||o.id.startsWith('plot-'));
+ const approved=GH_V267_USER_PLAN.objects;
+ if(url.searchParams.get('restoreBeds')==='1'||localStorage.getItem(marker)!=='yes'){
+  try{localStorage.setItem('gh-garden-layout-backup-v499',JSON.stringify(affected));}catch(e){}
   for(const obj of affected){
    const base=approved.find(o=>o.id===obj.id);
-   if(base){obj.x=base.x;obj.y=base.y;obj.w=base.w;obj.h=base.h;}
+   if(base)Object.assign(obj,{x:base.x,y:base.y,w:base.w,h:base.h});
   }
   localStorage.setItem(GH_GARDEN_LAYOUT_KEY,JSON.stringify(items));
+  localStorage.setItem(marker,'yes');
   url.searchParams.delete('restoreBeds');
   history.replaceState(history.state,'',url.href);
  }
