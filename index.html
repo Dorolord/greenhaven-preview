@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v497</title>
+<title>GreenHaven — мобільна тестова версія v498</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -3269,25 +3269,26 @@ for (const o of items) if(o.id.startsWith("plot-")) {
   if (o.y === 63.9) o.y=68.5;
   else if (o.y === 72.7) o.y=76.7;
 }
-/* v497: explicit bed-only recovery, without touching crop states or resources.
-   Reuse the approved spatial plan, keeping the current garden anchor. */
+/* v498: recover the garden and its beds as a single approved layout.
+   The old drag clamp pushed the 128.7%-wide garden to x=35.65%,
+   then separately clamped the left beds, compressing the first column gap. */
 try {
  const url=new URL(location.href);
- if(url.searchParams.get('restoreBeds')==='1'){
+ const garden=items.find(o=>o.id==='garden');
+ const brokenGarden= Math.abs(garden.x-35.65)<0.02;
+ if(url.searchParams.get('restoreBeds')==='1'||brokenGarden){
   const approved=GH_V267_USER_PLAN.objects;
-  const garden=items.find(o=>o.id==='garden');
-  const baseGarden=approved.find(o=>o.id==='garden');
-  const before=items.filter(o=>o.id.startsWith('plot-')).map(o=>({...o}));
-  try{localStorage.setItem('gh-bed-layout-backup-v497',JSON.stringify(before));}catch(e){}
-  for(const plot of items.filter(o=>o.id.startsWith('plot-'))){
-   const base=approved.find(o=>o.id===plot.id);
-   if(base){plot.x=+(base.x+garden.x-baseGarden.x).toFixed(2);plot.y=+(base.y+garden.y-baseGarden.y).toFixed(2);plot.w=base.w;plot.h=base.h;}
+  const affected=items.filter(o=>o.id==='garden'||o.id.startsWith('plot-'));
+  try{localStorage.setItem('gh-garden-layout-backup-v498',JSON.stringify(affected));}catch(e){}
+  for(const obj of affected){
+   const base=approved.find(o=>o.id===obj.id);
+   if(base){obj.x=base.x;obj.y=base.y;obj.w=base.w;obj.h=base.h;}
   }
   localStorage.setItem(GH_GARDEN_LAYOUT_KEY,JSON.stringify(items));
   url.searchParams.delete('restoreBeds');
   history.replaceState(history.state,'',url.href);
  }
-}catch(e){console.warn('Bed layout recovery failed',e);}
+}catch(e){console.warn('Garden layout recovery failed',e);}
 // User-approved layout from GreenHaven-layout(1).json; legacy migrations removed.
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function save(){try{localStorage.setItem(GH_GARDEN_LAYOUT_KEY,JSON.stringify(items));}catch(e){}}
@@ -4071,8 +4072,17 @@ el.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;
   if(!start.moved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<9)return;
   start.moved=true;
  }
- const r=stage.getBoundingClientRect();item.x=+clamp(start.x+(e.clientX-start.px)/r.width*100,item.w/2,100-item.w/2).toFixed(2);item.y=+clamp(start.y+(e.clientY-start.py)/r.height*100,17+item.h/2,87-item.h/2).toFixed(2);el.style.setProperty('--x',item.x+'%');el.style.setProperty('--y',item.y+'%');
- if(start.plotOffsets){for(const sp of start.plotOffsets){const plot=items.find(o=>o.id===sp.id);if(!plot)continue;plot.x=+clamp(sp.x+item.x-start.x,plot.w/2,100-plot.w/2).toFixed(2);plot.y=+clamp(sp.y+item.y-start.y,17+plot.h/2,87-plot.h/2).toFixed(2);const pEl=world.querySelector('[data-id="'+plot.id+'"]');if(pEl){pEl.style.setProperty('--x',plot.x+'%');pEl.style.setProperty('--y',plot.y+'%');}}}
+ const r=stage.getBoundingClientRect();
+ const dx=(e.clientX-start.px)/r.width*100,dy=(e.clientY-start.py)/r.height*100;
+ if(item.id==='garden'){
+  // A garden wider than the viewport must remain centered; never clamp to an inverted interval.
+  item.x=item.w>100?50:+clamp(start.x+dx,item.w/2,100-item.w/2).toFixed(2);
+  item.y=+clamp(start.y+dy,17+item.h/2,87-item.h/2).toFixed(2);
+ }else{
+  item.x=+clamp(start.x+dx,item.w/2,100-item.w/2).toFixed(2);
+  item.y=+clamp(start.y+dy,17+item.h/2,87-item.h/2).toFixed(2);
+ }el.style.setProperty('--x',item.x+'%');el.style.setProperty('--y',item.y+'%');
+ if(start.plotOffsets){for(const sp of start.plotOffsets){const plot=items.find(o=>o.id===sp.id);if(!plot)continue;plot.x=+(sp.x+item.x-start.x).toFixed(2);plot.y=+(sp.y+item.y-start.y).toFixed(2);const pEl=world.querySelector('[data-id="'+plot.id+'"]');if(pEl){pEl.style.setProperty('--x',plot.x+'%');pEl.style.setProperty('--y',plot.y+'%');}}}
  drawRoutes()});
 el.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;const tapped=start&&!start.moved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<9;pointer=null;el.classList.remove('selected');save();if(tapped&&item.id==='mill')showMillDialog();if(tapped&&item.id==='apiary')showApiaryDialog();if(tapped&&item.id==='chicken')ghCoopShowDialog();if(tapped&&item.id==='cow')ghMilkShowDialog();if(tapped&&item.id.startsWith('plot-')){
  const plotNumber=Number(item.id.slice(5));
