@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v490</title>
+<title>GreenHaven — мобільна тестова версія v491</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1838,6 +1838,18 @@ body #apiary-dialog #gh477-apiary-box #gh477-open-buy:not(:disabled):active{tran
 <style id="gh-pets-release-v481">
 #gh-dog-editor-label[hidden],#gh-dog-edit-toggle[hidden]{display:none!important}
 </style>
+<style id="gh-mill-close-press-v491">
+/* The close button is painted into the frame, so switch only its red face to the pressed artwork. */
+#mill-dialog.gh491-close-pressed .mill-dialog-box,
+#mill-dialog:has(#gh-mill-repair-close:active,#mill-close:active) .mill-dialog-box{
+ --gh468-frame:url("assets/gh-mill-pressed-frame-v491.svg")!important;
+}
+body #mill-dialog.gh-mill-needs-repair #gh-mill-repair-close:active,
+body #mill-dialog.gh-player-timer #mill-close:active{
+ background:none!important;
+}
+</style>
+<link rel="preload" as="image" href="assets/gh-mill-pressed-frame-v491.svg">
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
@@ -2350,8 +2362,27 @@ function updateMillMode(){
  document.getElementById('mill-status').textContent=millPurchased?'✅ Працює':'🔒 Неактивний';
  ghFlourSync();ghFlourUpdatePanel();ghFlourRefreshReadyBadge();
 }
-function showMillDialog(){updateMillMode();document.getElementById('mill-dialog').hidden=false;}
-function closeMillDialog(){document.getElementById('mill-dialog').hidden=true;}
+let gh491MillCloseTimer=null;
+function showMillDialog(){
+ clearTimeout(gh491MillCloseTimer);gh491MillCloseTimer=null;
+ const dialog=document.getElementById('mill-dialog');
+ dialog.classList.remove('gh491-close-pressed');
+ updateMillMode();dialog.hidden=false;
+}
+function closeMillDialog(){
+ clearTimeout(gh491MillCloseTimer);gh491MillCloseTimer=null;
+ const dialog=document.getElementById('mill-dialog');
+ dialog.hidden=true;dialog.classList.remove('gh491-close-pressed');
+}
+function gh491PressMillClose(e){
+ e.stopPropagation();
+ if(e.detail>0)e.currentTarget.blur();
+ const dialog=document.getElementById('mill-dialog');
+ if(dialog.hidden||gh491MillCloseTimer!==null)return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){closeMillDialog();return;}
+ dialog.classList.add('gh491-close-pressed');
+ gh491MillCloseTimer=setTimeout(closeMillDialog,135);
+}
 function ghMillSetPurchased(next){
  millPurchased=!!next;
  try{localStorage.setItem(GH_MILL_KEY,millPurchased?'yes':'no')}catch(e){}
@@ -2373,8 +2404,8 @@ document.getElementById('gh-mill-repair-button').addEventListener('click',()=>{
  ghMillSetPurchased(true);
  closeMillDialog();
 });
-document.getElementById('gh-mill-repair-close').addEventListener('click',e=>{e.stopPropagation();if(e.detail>0)e.currentTarget.blur();closeMillDialog();});
-document.getElementById('mill-close').addEventListener('click',e=>{e.stopPropagation();if(e.detail>0)e.currentTarget.blur();closeMillDialog();});
+document.getElementById('gh-mill-repair-close').addEventListener('click',gh491PressMillClose);
+document.getElementById('mill-close').addEventListener('click',gh491PressMillClose);
 document.getElementById('mill-dialog').addEventListener('click',e=>{if(e.target===e.currentTarget)closeMillDialog()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMillDialog()});
 
