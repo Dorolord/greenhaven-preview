@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v488</title>
+<title>GreenHaven — мобільна тестова версія v489</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -3028,8 +3028,8 @@ function apiaryMarkup(){
   return '<div class="apiary-visual" aria-label="Порожня пасіка"><img class="apiary-art" src="'+GH_APIARY_EMPTY_SPRITE+'" draggable="false" alt="Порожня пасіка GreenHaven"></div>'+ghHoneyBadgeMarkup();
 }
 function refreshHiveDialog(){ghHoneyUpdatePanel();}
-function showApiaryDialog(){
- gh477ApiaryMode='production';document.getElementById('gh-honey-feedback').textContent='';
+function showApiaryDialog(mode){
+ gh477ApiaryMode=mode==='buy'&&apiaryPurchased&&ghApiaryHiveCount<3?'buy':'production';document.getElementById('gh-honey-feedback').textContent='';
  refreshHiveDialog();
  document.getElementById('apiary-dialog').hidden=false;
 }
@@ -4477,7 +4477,7 @@ render();
 })();
 </script>
 
-<script src="assets/shop-v375/shop-v396.js" onerror="this.remove()"></script>
+<script src="assets/shop-v375/shop-v489.js" onerror="this.remove()"></script>
 <script>
 /* v236 UI navigation prototype: read-only inventory, no purchases or currency writes. */
 (()=>{
@@ -4879,8 +4879,29 @@ render();
    (selecting?'<p class="gh-warehouse-seed-hint" role="status">'+(entries.length?'Обери насіння':'Немає насіння. Купи його в магазині.')+'</p>':'<button type="button" class="gh-warehouse-sell-all" data-gh-warehouse-sell-all'+(bulk.ok?'':' disabled')+' aria-label="'+(bulk.ok?'Продати всю продукцію за '+bulk.total+' золота':'Немає доступної для продажу продукції')+'"><span class="gh-warehouse-sell-all-inner" aria-hidden="true"></span><span class="gh-warehouse-sell-all-frame" aria-hidden="true"></span><span class="gh-warehouse-sell-all-copy">'+bulkLabel+'</span></button>')+
    '<button type="button" class="gh-warehouse-close" data-gh-warehouse-close aria-label="Закрити склад і повернутися на ферму"></button></div>';
  }
+ function ghMarketAnimalState(id){
+  const states={
+   cow:{repaired:ghCowshedRepaired,count:ghCowCount,max:1,building:'хлів'},
+   chicken:{repaired:ghCoopRepaired,count:ghCoopHenCount,max:3,building:'курятник'},
+   hive:{repaired:apiaryPurchased,count:ghApiaryHiveCount,max:3,building:'пасіку'}
+  };
+  const s=Object.hasOwn(states,id)?states[id]:null;
+  if(!s)return null;
+  if(!s.repaired)s.count=0;
+  return {...s,full:s.repaired&&s.count>=s.max};
+ }
+ function ghMarketOpenAnimal(id){
+  if(currentTab!=='market'||marketCategory!=='animals'||!ghMarketAnimalState(id))return false;
+  showTab('farm');
+  switch(id){
+   case 'cow':ghMilkShowDialog();break;
+   case 'chicken':ghCoopShowDialog('buy');break;
+   case 'hive':showApiaryDialog('buy');break;
+  }
+  return true;
+ }
  function market(){
-  if(window.GreenHavenShop375)return window.GreenHavenShop375.render({category:marketCategory,plot:null});
+  if(window.GreenHavenShop375)return window.GreenHavenShop375.render({category:marketCategory,plot:null,animalState:ghMarketAnimalState});
   const categories=[['seeds','🌱 Насіння'],['animals','🐄 Тварини'],['buildings','🏡 Будівлі']];
   const planting=window.GreenHavenPlanting;
   const pending=Number.isInteger(pendingPlantPlot)&&planting?.canPlant(pendingPlantPlot);
@@ -4890,10 +4911,12 @@ render();
   const enabled=new Map([['Морква','carrot'],['Пшениця','wheat'],['Гарбуз','pumpkin']]);
   const cards=shopData[marketCategory].map(([emoji,name])=>{
     const seed=marketCategory==='seeds'?enabled.get(name):null;
-    const action=seed&&pending
+    const animalId=marketCategory==='animals'?({'Корова':'cow','Курка':'chicken','Вулик':'hive'})[name]:null;
+    const animal=animalId?ghMarketAnimalState(animalId):null;
+    const action=animal?'<button type="button" data-gh-market-animal="'+animalId+'">'+(animal.full?'Відкрити':'Купити')+'</button>':seed&&pending
       ? '<button type="button" class="gh-plant-seed-button" data-gh-plant-seed="'+seed+'">🌱 Посадити</button>'
       : '<button type="button" disabled>'+(seed?'Обери грядку':'Незабаром')+'</button>';
-    const note=seed?(pending?'Безкоштовна тестова посадка':'Насіння доступне для посадки'):'Ще не додано';
+    const note=animal?(!animal.repaired?'Потрібен ремонт':animal.count+'/'+animal.max):seed?(pending?'Безкоштовна тестова посадка':'Насіння доступне для посадки'):'Ще не додано';
     return '<div class="gh-ui-shop-card"><span class="gh-ui-shop-icon">'+ghUiCropIcon(emoji)+'</span><strong>'+esc(name)+'</strong><small>'+note+'</small>'+action+'</div>';
   }).join('');
   return '<h2>🛒 Ринок</h2>'+context+
@@ -4939,7 +4962,7 @@ render();
   if(screen.hidden){screen.innerHTML='';return}
   screen.innerHTML=currentTab==='warehouse'?warehouse():currentTab==='market'?market():profile();
   screen.scrollTop=0;
-  if(currentTab==='market'&&window.GreenHavenShop375)window.GreenHavenShop375.bind(screen,{category:marketCategory,plot:null,refresh:paint,close:()=>showTab('farm')});
+  if(currentTab==='market'&&window.GreenHavenShop375)window.GreenHavenShop375.bind(screen,{category:marketCategory,plot:null,refresh:paint,close:()=>showTab('farm'),openAnimal:ghMarketOpenAnimal});
   if(currentTab==='warehouse'){
    const sc=ghWareGetScroll();
    if(sc){
@@ -4953,7 +4976,7 @@ render();
    pendingPlantPlot=tab==='warehouse'&&window.GreenHavenPlanting?.canPlant(plot)?plot:null;
    currentTab=tab;
    // Keep dialogs from the farming editor from covering navigation screens.
-   if(tab!=='farm')for(const id of ['gh-bed-dialog','mill-dialog','apiary-dialog','gh-coop-dialog']){
+   if(tab!=='farm')for(const id of ['gh-bed-dialog','mill-dialog','apiary-dialog','gh-coop-dialog','gh-milk-dialog']){
      const el=document.getElementById(id);if(el)el.hidden=true;
    }
    paint();
@@ -5118,6 +5141,8 @@ render();
    }
    return;
   }
+  const marketAnimal=e.target.closest('[data-gh-market-animal]');
+  if(marketAnimal){ghMarketOpenAnimal(marketAnimal.dataset.ghMarketAnimal);return;}
   const category=e.target.closest('[data-gh-shop-cat]');
   if(category){marketCategory=category.dataset.ghShopCat;paint();return;}
   const buildingTest=e.target.closest('[data-gh-building-test]');
