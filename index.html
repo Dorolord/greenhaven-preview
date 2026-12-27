@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v495</title>
+<title>GreenHaven — мобільна тестова версія v496</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -645,6 +645,18 @@
  transform:translate(-50%,-50%);z-index:2;pointer-events:none;user-select:none;
 }
 #gh-carrot-seeds-panel[hidden]{display:none!important}
+/* v496: corn artwork preview. The crop is anchored to the soil, with natural proportions. */
+.item[data-id^="plot-"] .gh-corn-preview-sprite{
+ position:absolute;left:50%;bottom:39%;width:72%;height:var(--gh-corn-height);
+ max-width:none;max-height:none;object-fit:contain;object-position:center bottom;
+ transform:translateX(-50%);display:block;z-index:2;pointer-events:none;user-select:none;
+}
+.gh-corn-preview-sprite[data-growth="1"]{--gh-corn-height:23%}
+.gh-corn-preview-sprite[data-growth="2"]{--gh-corn-height:42%}
+.gh-corn-preview-sprite[data-growth="3"]{--gh-corn-height:64%}
+.gh-corn-preview-sprite[data-growth="4"]{--gh-corn-height:82%}
+#gh-corn-preview-controls[hidden],body:not(.gh-corn-preview-mode):not(.gh-debug-visible) #gh-corn-preview-controls{display:none!important}
+
 
 /* v236: first interactive UI shell. Farm/art and layout data are untouched. */
 body:not(.gh-debug-visible) .floating,
@@ -2007,6 +2019,17 @@ body #gh-coop-dialog.gh-player-timer:not(.gh-coop-can-buy) #gh-coop-close{
        <button type="button" id="gh-pumpkin-flower" aria-pressed="false">3 · Кущик з квіткою</button>
        <button type="button" id="gh-pumpkin-ripe" aria-pressed="false">4 · Дозрілий гарбуз</button>
      </div>
+     <div id="gh-corn-preview-controls">
+     <div class="gh-bed-look-label" style="margin-top:12px">🌽 Кукурудза · тест вигляду:</div>
+     <div class="gh-bed-look-choices" role="group" aria-label="Стадії кукурудзи">
+       <button type="button" data-gh-corn-stage="1" aria-pressed="false">1 · Зернятка</button>
+       <button type="button" data-gh-corn-stage="2" aria-pressed="false">2 · Паросток</button>
+       <button type="button" data-gh-corn-stage="3" aria-pressed="false">3 · Зелена кукурудза</button>
+       <button type="button" data-gh-corn-stage="4" aria-pressed="false">4 · Дозріла кукурудза</button>
+       <button type="button" data-gh-corn-stage="0" aria-pressed="false">✕ Прибрати тест</button>
+     </div>
+     <p class="gh-bed-look-note">Лише вигляд: не витрачає насіння, не змінює врожай, золото чи склад. Натисни грядку знову, щоб перемкнути стадію.</p>
+     </div>
      <p class="gh-bed-look-note">Одна культура на грядці. Морква (4 стадії), пшениця (4 стадії) та гарбуз (4 стадії) — окремі прозорі шари поверх незмінної грядки.</p>
    </div>
   <button type="button" id="gh-bed-open">Розчистити ділянку · тест</button>
@@ -2634,8 +2657,23 @@ try{
   }
  }
 }catch(e){}
+// Corn visual trial is kept separate from the player's saved crops.
+const GH_CORN_PREVIEW_MODE=new URLSearchParams(window.location.search).get('cornpreview')==='1';
+const ghCornPreviewStages=GH_CORN_PREVIEW_MODE?{1:4}:{};
+if(GH_CORN_PREVIEW_MODE)document.body.classList.add('gh-corn-preview-mode');
+function ghCornPreviewActive(n){
+ return [1,2,3,4].includes(ghCornPreviewStages[n])&&n<=unlockedBeds&&ghBedIsTilled(n);
+}
+function ghSetCornPreviewStage(n,stage){
+ if(!Number.isInteger(n)||n<1||n>6||n>unlockedBeds||!ghBedIsTilled(n))return;
+ if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible'))return;
+ if([1,2,3,4].includes(stage))ghCornPreviewStages[n]=stage;
+ else delete ghCornPreviewStages[n];
+ ghRefreshOnePlot(n);closeBedDialog();
+}
 function ghSavePumpkinStages(){try{localStorage.setItem(GH_PUMPKIN_STAGE_KEY,JSON.stringify(ghPumpkinStages));}catch(e){}}
 function ghSetPumpkinStage(n,stage){
+ delete ghCornPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if([1,2,3,4].includes(stage)&&(!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage)){ghPumpkinStages[n]=stage;delete ghCarrotStages[n];delete ghWheatStages[n];}
@@ -2644,6 +2682,7 @@ function ghSetPumpkinStage(n,stage){
 }
 function ghSaveWheatStages(){try{localStorage.setItem(GH_WHEAT_STAGE_KEY,JSON.stringify(ghWheatStages));}catch(e){}}
 function ghSetWheatStage(n,stage){
+ delete ghCornPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if(([1,2,3,4].includes(stage)) && (!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage)){ghWheatStages[n]=stage;delete ghCarrotStages[n];}
@@ -2653,6 +2692,7 @@ function ghSetWheatStage(n,stage){
 }
 function ghSaveCarrotStages(){try{localStorage.setItem(GH_CARROT_SEED_STAGE_KEY,JSON.stringify(ghCarrotStages));}catch(e){}}
 function ghSetCarrotStage(n,stage){
+ delete ghCornPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if(([1,2,3,4].includes(stage)) && (!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage))ghCarrotStages[n]=stage;else delete ghCarrotStages[n];
@@ -2664,7 +2704,7 @@ function ghSetCarrotStage(n,stage){
 const GH_PLANTABLE_CROPS=new Set(['carrot','wheat','pumpkin']);
 function ghCanPlantOnPlot(n){
  return Number.isInteger(n)&&n>=1&&n<=6&&n<=unlockedBeds&&ghBedIsTilled(n)
-  &&!ghCarrotStages[n]&&!ghWheatStages[n]&&!ghPumpkinStages[n];
+  &&!ghCornPreviewActive(n)&&!ghCarrotStages[n]&&!ghWheatStages[n]&&!ghPumpkinStages[n];
 }
 function ghPlantSeedFromMarket(n,crop){
  if(!ghCanPlantOnPlot(n)||!GH_PLANTABLE_CROPS.has(crop))return false;
@@ -2688,6 +2728,7 @@ const GH_HARVEST_YIELDS={
  pumpkin:{icon:'🎃',name:'гарбуза',quantity:1}
 };
 function ghReadyHarvest(n){
+ if(ghCornPreviewActive(n))return null;
  if(!Number.isInteger(n)||n<1||n>6||n>unlockedBeds||!ghBedIsTilled(n))return null;
  // Same priority as plotMarkup: pumpkin, then wheat, then carrot.
  const id=ghPumpkinStages[n]?'pumpkin':ghWheatStages[n]?'wheat':ghCarrotStages[n]?'carrot':null;
@@ -2740,12 +2781,16 @@ function inspectBed(n){
   document.getElementById('gh-pumpkin-sprout').setAttribute('aria-pressed',String(ghPumpkinStages[n]===2));
   document.getElementById('gh-pumpkin-flower').setAttribute('aria-pressed',String(ghPumpkinStages[n]===3));
   document.getElementById('gh-pumpkin-ripe').setAttribute('aria-pressed',String(ghPumpkinStages[n]===4));
+  for(const button of document.querySelectorAll('[data-gh-corn-stage]')){
+    const stage=Number(button.dataset.ghCornStage);
+    button.setAttribute('aria-pressed',String(stage===Number(ghCornPreviewStages[n]||0)));
+  }
  const ready=ghReadyHarvest(n);
  const harvestButton=document.getElementById('gh-bed-harvest');
  harvestButton.hidden=!ready;
  if(ready)harvestButton.textContent=ready.icon+' Зібрати '+ready.name+' ×'+ready.quantity+' → Склад';
  const hint=document.getElementById('gh-bed-harvest-hint');
- hint.hidden=!opened||!tilled||Boolean(ready);
+ hint.hidden=!opened||!tilled||Boolean(ready)||ghCornPreviewActive(n);
  document.getElementById('gh-bed-harvest-status').hidden=true;
  document.getElementById('gh-bed-dialog').hidden=false;
  // After choosing a ripe growth stage, bring the harvest button into view immediately.
@@ -2770,6 +2815,9 @@ document.getElementById('gh-pumpkin-seeds').addEventListener('click',()=>ghSetPu
 document.getElementById('gh-pumpkin-sprout').addEventListener('click',()=>ghSetPumpkinStage(inspectedBed,2));
 document.getElementById('gh-pumpkin-flower').addEventListener('click',()=>ghSetPumpkinStage(inspectedBed,3));
 document.getElementById('gh-pumpkin-ripe').addEventListener('click',()=>ghSetPumpkinStage(inspectedBed,4));
+for(const button of document.querySelectorAll('[data-gh-corn-stage]')){
+ button.addEventListener('click',()=>ghSetCornPreviewStage(inspectedBed,Number(button.dataset.ghCornStage)));
+}
 document.getElementById('gh-bed-open').addEventListener('click',()=>{
  if(inspectedBed!==unlockedBeds+1||unlockedBeds>=6)return;
  unlockedBeds++;saveBedAccess();closeBedDialog();render();
@@ -2797,7 +2845,9 @@ function plotMarkup(item){
  const tilled=ghBedIsTilled(n);
  const image=tilled?GH_SQUARE_BED_SPRITE:GH_CLOSED_BED_V3;
  const label=(tilled?'Перекопана грядка ':'Не перекопана грядка ')+n;
-  const seedLayer=tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===1
+  const seedLayer=ghCornPreviewActive(n)
+   ? '<img class="gh-corn-preview-sprite" data-growth="'+ghCornPreviewStages[n]+'" draggable="false" alt="Кукурудза, стадія '+ghCornPreviewStages[n]+'" src="assets/gh-corn-stage'+ghCornPreviewStages[n]+'-v496.svg">'
+   : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===1
    ? '<img class="gh-pumpkin-seed-stage1" draggable="false" alt="Гарбуз, стадія 1: насіння у земляній лунці" src="'+GH_PUMPKIN_STAGE1_SPRITE+'">'
    : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===2
    ? '<img class="gh-pumpkin-stage2-one-bush" draggable="false" alt="Гарбуз, стадія 2: один молодий кущик з листям" src="'+GH_PUMPKIN_STAGE2_SPRITE+'">'
@@ -4001,7 +4051,7 @@ el.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;const r=st
  drawRoutes()});
 el.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;const tapped=start&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<9;pointer=null;el.classList.remove('selected');save();if(tapped&&item.id==='mill')showMillDialog();if(tapped&&item.id==='apiary')showApiaryDialog();if(tapped&&item.id==='chicken')ghCoopShowDialog();if(tapped&&item.id==='cow')ghMilkShowDialog();if(tapped&&item.id.startsWith('plot-')){
  const plotNumber=Number(item.id.slice(5));
- if(!document.body.classList.contains('gh-debug-visible')&&ghCanPlantOnPlot(plotNumber)){
+ if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible')&&ghCanPlantOnPlot(plotNumber)){
   e.preventDefault();e.stopPropagation();
   window.GreenHavenOpenSeedWarehouse?.(plotNumber,e);
  }else inspectBed(plotNumber);
@@ -5279,7 +5329,7 @@ render();
    }
    paint();return;
   }
-  if(e.target.closest('#gh-ui-editor-toggle')){document.body.classList.toggle('gh-debug-visible');paint();return;}
+  if(e.target.closest('#gh-ui-editor-toggle')){document.body.classList.toggle('gh-debug-visible');if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible')){for(const n of Object.keys(ghCornPreviewStages)){delete ghCornPreviewStages[n];ghRefreshOnePlot(Number(n));}}paint();return;}
   if(e.target.closest('#gh-ui-how-to')){window.alert('Ферма: натискай грядки та будівлі. Склад і Ринок — поки макети. Щоб побачити старі інструменти розташування, відкрий Профіль → Режим редактора ферми.');}
  });
  paint();
