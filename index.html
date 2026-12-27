@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v494</title>
+<title>GreenHaven — мобільна тестова версія v495</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -1878,7 +1878,7 @@ body #apiary-dialog #gh477-apiary-box #apiary-close:active{background:none!impor
    button or header when the repair, purchase and production cards change height. */
 body #gh-coop-dialog .gh-coop-box{
  container-type:inline-size!important;isolation:isolate!important;
- --gh494-coop-frame:url("assets/gh-coop-shared-frame-v494.svg");
+ --gh494-coop-frame:url("assets/gh-coop-shared-frame-v495.svg");
 }
 body #gh-coop-dialog:is(.gh-coop-needs-repair,.gh-coop-can-buy,.gh-player-timer) .gh-coop-box::before{
  position:absolute!important;inset:-4% -2.5%!important;content:""!important;
@@ -1891,7 +1891,7 @@ body #gh-coop-dialog:is(.gh-coop-needs-repair,.gh-coop-can-buy,.gh-player-timer)
  background:none!important;box-shadow:none!important;pointer-events:none!important;z-index:-1!important;
 }
 body #gh-coop-dialog:is(.gh492-close-pressed,:has(#gh-coop-repair-close:active,#gh-coop-buy-close:active,#gh-coop-close:active)) .gh-coop-box{
- --gh494-coop-frame:url("assets/gh-coop-pressed-frame-v493.svg");
+ --gh494-coop-frame:url("assets/gh-coop-pressed-frame-v495.svg");
 }
 body #gh-coop-dialog :is(.gh-cpr-frame,#gh-coop-buy-frame-v462,.gh493-pressed-frame,.gh463-frame){
  display:none!important;
@@ -1904,7 +1904,8 @@ body #gh-coop-dialog.gh-player-timer:not(.gh-coop-can-buy) #gh-coop-close{
  aspect-ratio:1!important;border-radius:50%!important;background:none!important;
 }
 </style>
-<link rel="preload" as="image" href="assets/gh-coop-shared-frame-v494.svg">
+<link rel="preload" as="image" href="assets/gh-coop-shared-frame-v495.svg">
+<link rel="preload" as="image" href="assets/gh-coop-pressed-frame-v495.svg">
 </head><body><main class="page"><section class="stage" id="stage" aria-label="Інтерактивний макет ферми">
 <button id="gh-cowshed-toggle" class="gh-cowshed-toggle" type="button" aria-pressed="false" title="Тест: спершу ремонт, потім окрема покупка корови">🛠 Відновити корівник</button>
 <button id="gh-cow-toggle" class="gh-cow-toggle" type="button" aria-pressed="true" title="Купити першу корову (лише тест, без оплати)" hidden>🐄 Купити корову</button>
