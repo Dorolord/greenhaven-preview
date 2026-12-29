@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v526</title>
+<title>GreenHaven — мобільна тестова версія v527</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -659,7 +659,7 @@
 .gh-corn-preview-sprite[data-growth="4"]{--gh-corn-height:74%}
 .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="4"]{transform:translateX(-50%) scaleX(1.1)}
  .item[data-id^="plot-"] .gh-strawberry-preview-sprite{position:absolute;left:50%;bottom:39%;width:67%;height:21.39%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);display:block;z-index:2;pointer-events:none;user-select:none;max-width:none;max-height:none}
-#gh-corn-preview-controls[hidden],body:not(.gh-corn-preview-mode):not(.gh-debug-visible) #gh-corn-preview-controls{display:none!important}
+#gh-corn-preview-controls[hidden],#gh-strawberry-preview-controls[hidden]{display:none!important}
 
 
 /* v236: first interactive UI shell. Farm/art and layout data are untouched. */
@@ -2035,7 +2035,13 @@ body #gh-coop-dialog.gh-player-timer:not(.gh-coop-can-buy) #gh-coop-close{
      </div>
      <p class="gh-bed-look-note">Лише вигляд: не витрачає насіння, не змінює врожай, золото чи склад. Натисни грядку знову, щоб перемкнути стадію.</p>
      </div>
-     <p class="gh-bed-look-note">Одна культура на грядці. Морква (4 стадії), пшениця (4 стадії) та гарбуз (4 стадії) — окремі прозорі шари поверх незмінної грядки.</p>
+     <div id="gh-strawberry-preview-controls">
+      <div class="gh-bed-look-label" style="margin-top:12px">🍓 Полуниця · стадії росту (тест):</div>
+      <div class="gh-bed-look-choices" role="group" aria-label="Стадії полуниці">
+        <button type="button" data-gh-strawberry-stage="1" aria-pressed="false">1 · Насіння полуниці</button>
+        <button type="button" data-gh-strawberry-stage="0" aria-pressed="false">✕ Прибрати тест</button>
+      </div></div>
+      <p class="gh-bed-look-note">Одна культура на грядці. Кукурудза та полуниця — тестові зображення без витрат насіння або змін врожаю.</p>
    </div>
   <button type="button" id="gh-bed-open">Розчистити ділянку · тест</button>
  </section>
@@ -2666,21 +2672,27 @@ try{
 const GH_CORN_PREVIEW_MODE=new URLSearchParams(window.location.search).get('cornpreview')==='1';
 const ghCornPreviewStages=GH_CORN_PREVIEW_MODE?{1:4}:{};
  const GH_STRAWBERRY_PREVIEW_MODE=new URLSearchParams(window.location.search).get('strawberrypreview')==='1';
- function ghStrawberryPreviewActive(n){return GH_STRAWBERRY_PREVIEW_MODE&&n===1&&n<=unlockedBeds&&ghBedIsTilled(n);}
+ const ghStrawberryPreviewStages=GH_STRAWBERRY_PREVIEW_MODE?{1:1}:{};
+ function ghStrawberryPreviewActive(n){return ghStrawberryPreviewStages[n]===1&&n<=unlockedBeds&&ghBedIsTilled(n);}
+ function ghSetStrawberryPreviewStage(n,stage){
+  if(!Number.isInteger(n)||n<1||n>6||n>unlockedBeds||!ghBedIsTilled(n))return;
+  if(stage===1){ghStrawberryPreviewStages[n]=1;delete ghCornPreviewStages[n];}
+  else delete ghStrawberryPreviewStages[n];
+  ghRefreshOnePlot(n);closeBedDialog();
+ }
 if(GH_CORN_PREVIEW_MODE)document.body.classList.add('gh-corn-preview-mode');
 function ghCornPreviewActive(n){
  return [1,2,3,4].includes(ghCornPreviewStages[n])&&n<=unlockedBeds&&ghBedIsTilled(n);
 }
 function ghSetCornPreviewStage(n,stage){
  if(!Number.isInteger(n)||n<1||n>6||n>unlockedBeds||!ghBedIsTilled(n))return;
- if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible'))return;
- if([1,2,3,4].includes(stage))ghCornPreviewStages[n]=stage;
+ if([1,2,3,4].includes(stage)){ghCornPreviewStages[n]=stage;delete ghStrawberryPreviewStages[n];}
  else delete ghCornPreviewStages[n];
  ghRefreshOnePlot(n);closeBedDialog();
 }
 function ghSavePumpkinStages(){try{localStorage.setItem(GH_PUMPKIN_STAGE_KEY,JSON.stringify(ghPumpkinStages));}catch(e){}}
 function ghSetPumpkinStage(n,stage){
- delete ghCornPreviewStages[n];
+ delete ghCornPreviewStages[n];delete ghStrawberryPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if([1,2,3,4].includes(stage)&&(!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage)){ghPumpkinStages[n]=stage;delete ghCarrotStages[n];delete ghWheatStages[n];}
@@ -2689,7 +2701,7 @@ function ghSetPumpkinStage(n,stage){
 }
 function ghSaveWheatStages(){try{localStorage.setItem(GH_WHEAT_STAGE_KEY,JSON.stringify(ghWheatStages));}catch(e){}}
 function ghSetWheatStage(n,stage){
- delete ghCornPreviewStages[n];
+ delete ghCornPreviewStages[n];delete ghStrawberryPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if(([1,2,3,4].includes(stage)) && (!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage)){ghWheatStages[n]=stage;delete ghCarrotStages[n];}
@@ -2699,7 +2711,7 @@ function ghSetWheatStage(n,stage){
 }
 function ghSaveCarrotStages(){try{localStorage.setItem(GH_CARROT_SEED_STAGE_KEY,JSON.stringify(ghCarrotStages));}catch(e){}}
 function ghSetCarrotStage(n,stage){
- delete ghCornPreviewStages[n];
+ delete ghCornPreviewStages[n];delete ghStrawberryPreviewStages[n];
  if(!Number.isInteger(n)||n<1||n>6)return;
  if(([1,2,3,4].includes(stage)) && (!ghBedIsTilled(n)||n>unlockedBeds))return;
  if([1,2,3,4].includes(stage))ghCarrotStages[n]=stage;else delete ghCarrotStages[n];
@@ -2792,6 +2804,9 @@ function inspectBed(n){
     const stage=Number(button.dataset.ghCornStage);
     button.setAttribute('aria-pressed',String(stage===Number(ghCornPreviewStages[n]||0)));
   }
+  for(const button of document.querySelectorAll('[data-gh-strawberry-stage]')){
+   button.setAttribute('aria-pressed',String(Number(button.dataset.ghStrawberryStage)===Number(ghStrawberryPreviewStages[n]||0)));
+  }
  const ready=ghReadyHarvest(n);
  const harvestButton=document.getElementById('gh-bed-harvest');
  harvestButton.hidden=!ready;
@@ -2825,7 +2840,10 @@ document.getElementById('gh-pumpkin-ripe').addEventListener('click',()=>ghSetPum
 for(const button of document.querySelectorAll('[data-gh-corn-stage]')){
  button.addEventListener('click',()=>ghSetCornPreviewStage(inspectedBed,Number(button.dataset.ghCornStage)));
 }
-document.getElementById('gh-bed-open').addEventListener('click',()=>{
+for(const button of document.querySelectorAll('[data-gh-strawberry-stage]')){
+  button.addEventListener('click',()=>ghSetStrawberryPreviewStage(inspectedBed,Number(button.dataset.ghStrawberryStage)));
+ }
+ document.getElementById('gh-bed-open').addEventListener('click',()=>{
  if(inspectedBed!==unlockedBeds+1||unlockedBeds>=6)return;
  unlockedBeds++;saveBedAccess();closeBedDialog();render();
 });
@@ -4094,7 +4112,7 @@ el.addEventListener('pointermove',e=>{if(pointer!==e.pointerId)return;
  drawRoutes()});
 el.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;const tapped=start&&!start.moved&&Math.hypot(e.clientX-start.px,e.clientY-start.py)<9;pointer=null;el.classList.remove('selected');save();if(tapped&&item.id==='mill')showMillDialog();if(tapped&&item.id==='apiary')showApiaryDialog();if(tapped&&item.id==='chicken')ghCoopShowDialog();if(tapped&&item.id==='cow')ghMilkShowDialog();if(tapped&&item.id.startsWith('plot-')){
  const plotNumber=Number(item.id.slice(5));
- if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible')&&ghCanPlantOnPlot(plotNumber)){
+ if(!GH_CORN_PREVIEW_MODE&&!GH_STRAWBERRY_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible')&&ghCanPlantOnPlot(plotNumber)){
   e.preventDefault();e.stopPropagation();
   window.GreenHavenOpenSeedWarehouse?.(plotNumber,e);
  }else inspectBed(plotNumber);
@@ -5372,7 +5390,7 @@ render();
    }
    paint();return;
   }
-  if(e.target.closest('#gh-ui-editor-toggle')){document.body.classList.toggle('gh-debug-visible');if(!GH_CORN_PREVIEW_MODE&&!document.body.classList.contains('gh-debug-visible')){for(const n of Object.keys(ghCornPreviewStages)){delete ghCornPreviewStages[n];ghRefreshOnePlot(Number(n));}}paint();return;}
+  if(e.target.closest('#gh-ui-editor-toggle')){document.body.classList.toggle('gh-debug-visible');paint();return;}
   if(e.target.closest('#gh-ui-how-to')){window.alert('Ферма: натискай грядки та будівлі. Склад і Ринок — поки макети. Щоб побачити старі інструменти розташування, відкрий Профіль → Режим редактора ферми.');}
  });
  paint();
