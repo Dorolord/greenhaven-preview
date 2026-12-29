@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v525</title>
+<title>GreenHaven — мобільна тестова версія v526</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -658,6 +658,7 @@
 .gh-corn-preview-sprite[data-growth="3"]{--gh-corn-height:64%}
 .gh-corn-preview-sprite[data-growth="4"]{--gh-corn-height:74%}
 .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="4"]{transform:translateX(-50%) scaleX(1.1)}
+ .item[data-id^="plot-"] .gh-strawberry-preview-sprite{position:absolute;left:50%;bottom:39%;width:67%;height:21.39%;object-fit:contain;object-position:center bottom;transform:translateX(-50%);display:block;z-index:2;pointer-events:none;user-select:none;max-width:none;max-height:none}
 #gh-corn-preview-controls[hidden],body:not(.gh-corn-preview-mode):not(.gh-debug-visible) #gh-corn-preview-controls{display:none!important}
 
 
@@ -2664,6 +2665,8 @@ try{
 // Corn visual trial is kept separate from the player's saved crops.
 const GH_CORN_PREVIEW_MODE=new URLSearchParams(window.location.search).get('cornpreview')==='1';
 const ghCornPreviewStages=GH_CORN_PREVIEW_MODE?{1:4}:{};
+ const GH_STRAWBERRY_PREVIEW_MODE=new URLSearchParams(window.location.search).get('strawberrypreview')==='1';
+ function ghStrawberryPreviewActive(n){return GH_STRAWBERRY_PREVIEW_MODE&&n===1&&n<=unlockedBeds&&ghBedIsTilled(n);}
 if(GH_CORN_PREVIEW_MODE)document.body.classList.add('gh-corn-preview-mode');
 function ghCornPreviewActive(n){
  return [1,2,3,4].includes(ghCornPreviewStages[n])&&n<=unlockedBeds&&ghBedIsTilled(n);
@@ -2708,7 +2711,7 @@ function ghSetCarrotStage(n,stage){
 const GH_PLANTABLE_CROPS=new Set(['carrot','wheat','pumpkin']);
 function ghCanPlantOnPlot(n){
  return Number.isInteger(n)&&n>=1&&n<=6&&n<=unlockedBeds&&ghBedIsTilled(n)
-  &&!ghCornPreviewActive(n)&&!ghCarrotStages[n]&&!ghWheatStages[n]&&!ghPumpkinStages[n];
+  &&!ghStrawberryPreviewActive(n)&&!ghCornPreviewActive(n)&&!ghCarrotStages[n]&&!ghWheatStages[n]&&!ghPumpkinStages[n];
 }
 function ghPlantSeedFromMarket(n,crop){
  if(!ghCanPlantOnPlot(n)||!GH_PLANTABLE_CROPS.has(crop))return false;
@@ -2732,7 +2735,7 @@ const GH_HARVEST_YIELDS={
  pumpkin:{icon:'🎃',name:'гарбуза',quantity:1}
 };
 function ghReadyHarvest(n){
- if(ghCornPreviewActive(n))return null;
+ if(ghStrawberryPreviewActive(n)||ghCornPreviewActive(n))return null;
  if(!Number.isInteger(n)||n<1||n>6||n>unlockedBeds||!ghBedIsTilled(n))return null;
  // Same priority as plotMarkup: pumpkin, then wheat, then carrot.
  const id=ghPumpkinStages[n]?'pumpkin':ghWheatStages[n]?'wheat':ghCarrotStages[n]?'carrot':null;
@@ -2794,7 +2797,7 @@ function inspectBed(n){
  harvestButton.hidden=!ready;
  if(ready)harvestButton.textContent=ready.icon+' Зібрати '+ready.name+' ×'+ready.quantity+' → Склад';
  const hint=document.getElementById('gh-bed-harvest-hint');
- hint.hidden=!opened||!tilled||Boolean(ready)||ghCornPreviewActive(n);
+ hint.hidden=!opened||!tilled||Boolean(ready)||ghCornPreviewActive(n)||ghStrawberryPreviewActive(n);
  document.getElementById('gh-bed-harvest-status').hidden=true;
  document.getElementById('gh-bed-dialog').hidden=false;
  // After choosing a ripe growth stage, bring the harvest button into view immediately.
@@ -2849,7 +2852,9 @@ function plotMarkup(item){
  const tilled=ghBedIsTilled(n);
  const image=tilled?GH_SQUARE_BED_SPRITE:GH_CLOSED_BED_V3;
  const label=(tilled?'Перекопана грядка ':'Не перекопана грядка ')+n;
-  const seedLayer=ghCornPreviewActive(n)
+  const seedLayer=ghStrawberryPreviewActive(n)
+   ? '<img class="gh-strawberry-preview-sprite" data-growth="1" draggable="false" alt="Полуниця, стадія 1" src="assets/gh-strawberry-stage1-v526.avif">'
+   : ghCornPreviewActive(n)
    ? '<img class="gh-corn-preview-sprite" data-growth="'+ghCornPreviewStages[n]+'" draggable="false" alt="Кукурудза, стадія '+ghCornPreviewStages[n]+'" src="assets/gh-corn-stage'+ghCornPreviewStages[n]+'-v'+(ghCornPreviewStages[n]===1?507:ghCornPreviewStages[n]===2?517:ghCornPreviewStages[n]===3?518:522)+'.avif">'
    : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===1
    ? '<img class="gh-pumpkin-seed-stage1" draggable="false" alt="Гарбуз, стадія 1: насіння у земляній лунці" src="'+GH_PUMPKIN_STAGE1_SPRITE+'">'
