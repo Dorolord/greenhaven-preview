@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v536</title>
+<title>GreenHaven — мобільна тестова версія v537</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -652,7 +652,7 @@
  transform:translateX(-50%);display:block;z-index:2;pointer-events:none;user-select:none;
 }
 .gh-corn-preview-sprite[data-growth="1"]{--gh-corn-height:21.39%;width:66.96%}
-.item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="1"]{width:42.4%;bottom:38.75%;--gh-corn-height:23.9%;mask-image:radial-gradient(ellipse 50% 50%,#000 64%,transparent 100%)}
+.item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="1"]{width:42.4%;bottom:38.75%;--gh-corn-height:23.9%;filter:url(#gh537-corn-soil);mask-image:radial-gradient(ellipse 50% 50%,#000 64%,transparent 100%)}
 .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="2"]{bottom:41.15%}
 .gh-corn-preview-sprite[data-growth="2"]{--gh-corn-height:37.85%}
 .gh-corn-preview-sprite[data-growth="3"]{--gh-corn-height:64%}
@@ -5435,9 +5435,11 @@ window.GreenHavenSetXP=function(level,earned,required){
 <!-- v508: subtle brown-only color grade for the stage-one corn soil. -->
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute;pointer-events:none;overflow:hidden">
  <defs>
-  <filter id="gh508-seed-soil-tone" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
-   <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 -12 0 0 0" result="soilMask"/>
-   <feColorMatrix in="SourceGraphic" type="matrix" values="1.025 0 0 0 0  0 .975 0 0 0  0 0 1.025 0 0  0 0 0 1 0" result="graded"/>
+  <filter id="gh537-corn-soil" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+   <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  9 -14 0 0 0" result="brown"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 0 0 9" result="lowRed"/>
+   <feComposite in="brown" in2="lowRed" operator="in" result="soilMask"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" values=".96 0 0 0 .082  0 .97 0 0 .078  0 0 .96 0 .05  0 0 0 1 0" result="graded"/>
    <feComposite in="graded" in2="soilMask" operator="in" result="soil"/>
    <feComposite in="SourceGraphic" in2="soilMask" operator="out" result="unchanged"/>
    <feComposite in="soil" in2="unchanged" operator="arithmetic" k1="0" k2="1" k3="1" k4="0"/>
