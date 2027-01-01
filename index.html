@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="uk"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>GreenHaven — мобільна тестова версія v538</title>
+<title>GreenHaven — мобільна тестова версія v539</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#14221b;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff}
 .page{min-height:100dvh;display:grid;place-items:center;padding:0 0 72px}.stage{position:relative;width:min(100vw,520px);height:min(100dvh,calc(min(100vw,520px)*1.91));max-height:1040px;min-height:min(780px,100dvh);overflow:hidden;isolation:isolate;background:#8ed92f;box-shadow:0 10px 35px #0005}
@@ -654,14 +654,22 @@
 .gh-corn-preview-sprite[data-growth="1"]{--gh-corn-height:21.39%;width:66.96%}
 .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="1"]{width:42.4%;bottom:38.75%;--gh-corn-height:23.9%;filter:url(#gh537-corn-soil);
  /* Feather soil while keeping the kernels and shoot opaque. */
- --gh-corn-seed-mask:radial-gradient(ellipse 49% 48% at 49% 48%,#000 35%,rgba(0,0,0,0.89) 48%,rgba(0,0,0,0.53) 64%,rgba(0,0,0,0.13) 80%,transparent 94%),
-  radial-gradient(ellipse 12% 17% at 26% 56%,#000 65%,transparent 100%),
+ --gh-corn-base:radial-gradient(ellipse 49% 48% at 49% 48%,#000 35%,rgba(0,0,0,0.89) 48%,rgba(0,0,0,0.53) 64%,rgba(0,0,0,0.13) 80%,transparent 94%);
+ --gh-corn-soil:var(--gh-corn-base);
+ --gh-corn-seed-mask:radial-gradient(ellipse 12% 17% at 26% 56%,#000 65%,transparent 100%),
   radial-gradient(ellipse 12% 17% at 48% 56%,#000 65%,transparent 100%),
   radial-gradient(ellipse 12% 17% at 71% 56%,#000 65%,transparent 100%),
   radial-gradient(ellipse 6% 11% at 67% 23%,#000 68%,transparent 100%),
   radial-gradient(ellipse 11% 16% at 60% 33%,#000 60%,transparent 100%),
-  radial-gradient(ellipse 11% 16% at 37% 33%,#000 60%,transparent 100%);
+  radial-gradient(ellipse 11% 16% at 37% 33%,#000 60%,transparent 100%),var(--gh-corn-soil);
  -webkit-mask-image:var(--gh-corn-seed-mask);mask-image:var(--gh-corn-seed-mask)}
+@supports (mask-composite:intersect) {
+ .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="1"]{
+  /* Fade just the left soil edge beneath the six kernel and shoot masks. */
+  --gh-corn-soil:linear-gradient(to right,transparent 7%,#000 30%),var(--gh-corn-base);
+  mask-composite:add,add,add,add,add,add,intersect,add;
+ }
+}
 .item[data-id^="plot-"] .gh-corn-preview-sprite[data-growth="2"]{bottom:41.15%}
 .gh-corn-preview-sprite[data-growth="2"]{--gh-corn-height:37.85%}
 .gh-corn-preview-sprite[data-growth="3"]{--gh-corn-height:64%}
