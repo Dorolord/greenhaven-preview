@@ -2871,7 +2871,7 @@ function plotMarkup(item){
  const image=tilled?GH_SQUARE_BED_SPRITE:GH_CLOSED_BED_V3;
  const label=(tilled?'Перекопана грядка ':'Не перекопана грядка ')+n;
   const seedLayer=ghStrawberryPreviewActive(n)
-   ? '<img class="gh-strawberry-preview-sprite" data-growth="1" draggable="false" alt="Полуниця, стадія 1" src="assets/gh-strawberry-stage1-v526.avif">'
+   ? '<img class="gh-strawberry-preview-sprite" data-growth="1" draggable="false" alt="Полуниця, стадія 1" src="assets/gh-strawberry-stage1-v527.png.png">'
    : ghCornPreviewActive(n)
    ? '<img class="gh-corn-preview-sprite" data-growth="'+ghCornPreviewStages[n]+'" draggable="false" alt="Кукурудза, стадія '+ghCornPreviewStages[n]+'" src="assets/gh-corn-stage'+ghCornPreviewStages[n]+'-v'+(ghCornPreviewStages[n]===1?507:ghCornPreviewStages[n]===2?517:ghCornPreviewStages[n]===3?518:522)+'.avif">'
    : tilled&&n<=unlockedBeds&&ghPumpkinStages[n]===1
